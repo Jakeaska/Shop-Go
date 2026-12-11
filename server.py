@@ -898,4 +898,3 @@ if __name__ == "__main__":
     print(f"Shop&Go Server running at http://127.0.0.1:{port}")
     print(f"Admin Dashboard: http://127.0.0.1:{port}/admin/login  (admin / admin123)")
     app.run(host="0.0.0.0", port=port, debug=False)
-```[cite: 4]
