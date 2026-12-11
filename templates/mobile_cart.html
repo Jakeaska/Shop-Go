@@ -3,150 +3,229 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop & Go - Smart Shopping Trolley</title>
+    <title>Shop & Go - Smart Trolley Workspace</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <style>
-        /* ==================== LIGHT MODE (Cool Slate / Charcoal) ==================== */
+        /* ==================== LIGHT MODE (Admin Cool Slate / Charcoal) ==================== */
         :root {
-            --bg-page: #f4f7fb;
-            --bg-card: #ffffff;
-            --bg-item: #f8fafc;
+            --bg-app: #f4f7fb;
+            --bg-panel: #ffffff;
             --bg-soft: #eef2f7;
+            --bg-item: #f8fafc;
             --border-line: #dde4ee;
             --text-main: #334155;
             --text-sub: #475569;
             --text-dim: #64748b;
             --sky: #38BDF8;
             --sky-dark: #0284c7;
-            --sky-tint: rgba(56, 189, 248, 0.16);
+            --sky-tint: rgba(56, 189, 248, 0.15);
             --input-bg: #ffffff;
-            --total-bg: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
-            --total-amount: #0284c7;
-            --shadow-card: 0 6px 24px rgba(51, 65, 85, 0.06);
+            --row-hover: #f8fafc;
+            --shadow-soft: 0 6px 24px rgba(51, 65, 85, 0.06);
         }
 
-        /* ==================== DARK MODE (Monochromatic Minimalism) ==================== */
+        /* ==================== DARK MODE (Admin Monochromatic Minimalism) ==================== */
         body.dark-mode {
-            --bg-page: #121212;
-            --bg-card: #444444;
+            --bg-app: #121212;
+            --bg-panel: #444444;
+            --bg-soft: #2c2c2c;
             --bg-item: #2e2e2e;
-            --bg-soft: #262626;
             --border-line: #888888;
             --text-main: #E0E0E0;
             --text-sub: #B0B0B0;
             --text-dim: #888888;
             --sky: #38BDF8;
             --sky-dark: #7dd3fc;
-            --sky-tint: rgba(56, 189, 248, 0.2);
-            --input-bg: #222222;
-            --total-bg: linear-gradient(135deg, #444444 0%, #242424 100%);
-            --total-amount: #38BDF8;
-            --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.5);
+            --sky-tint: rgba(56, 189, 248, 0.18);
+            --input-bg: #242424;
+            --row-hover: #363636;
+            --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--bg-page);
+            background-color: var(--bg-app);
             color: var(--text-main);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        .app-container {
-            max-width: 500px;
-            margin: 0 auto;
-            padding: 15px 15px 32px;
+        /* Sticky Topbar matching Admin Dashboard */
+        .topbar {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border-line);
+            padding: 12px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-soft);
         }
 
-        .app-header {
+        .topbar-inner {
+            max-width: 960px;
+            margin: 0 auto;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-line);
-            margin-bottom: 18px;
+            gap: 10px;
         }
 
-        .app-header h4 {
-            color: var(--text-main);
-            font-weight: 800;
-            margin: 0;
-            font-size: 1.15rem;
-            display: flex;
+        .brand-pill {
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text-main);
         }
 
-        .app-header h4 i {
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background-color: var(--sky);
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--sky-tint);
             color: var(--sky);
         }
 
-        .header-controls {
-            display: flex;
-            gap: 8px;
-            align-items: center;
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--sky);
         }
 
-        .btn-ctrl {
-            background: var(--bg-card);
+        .btn-ghost {
+            background-color: var(--bg-soft);
             color: var(--text-main);
             border: 1px solid var(--border-line);
             border-radius: 999px;
-            padding: 5px 12px;
+            padding: 6px 13px;
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
+            transition: all 0.2s ease;
         }
 
-        .btn-ctrl:hover {
+        .btn-ghost:hover {
             border-color: var(--sky);
             color: var(--sky);
         }
 
-        .custom-card {
-            background: var(--bg-card);
+        .workspace-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+        }
+
+        /* Summary Strip matching Admin KPI strip */
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        @media (min-width: 768px) {
+            .summary-strip {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .summary-box {
+            background-color: var(--bg-panel);
             border: 1px solid var(--border-line);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-card);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
+            border-radius: 14px;
+            padding: 14px 16px;
+            box-shadow: var(--shadow-soft);
         }
 
-        .card-title-custom {
-            font-size: 0.92rem;
+        .summary-label {
+            font-size: 0.74rem;
             font-weight: 700;
-            color: var(--text-sub);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
-        .sky-icon {
+        .summary-val {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+
+        .sky-text {
             color: var(--sky);
         }
 
-        .app-input {
+        /* Panel Box matching Admin Dashboard */
+        .panel-box {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            margin-bottom: 18px;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .panel-head {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .panel-body-pad {
+            padding: 16px;
+        }
+
+        .input-clean {
             background-color: var(--input-bg) !important;
             color: var(--text-main) !important;
             border: 1px solid var(--border-line) !important;
+            border-radius: 10px;
         }
 
-        .app-input:focus {
+        .input-clean:focus {
             background-color: var(--input-bg) !important;
             color: var(--text-main) !important;
             border-color: var(--sky) !important;
             box-shadow: 0 0 0 3px var(--sky-tint) !important;
         }
 
-        .app-input::placeholder {
+        .input-clean::placeholder {
             color: var(--text-dim) !important;
             opacity: 0.85;
         }
@@ -156,6 +235,8 @@
             color: #0f172a;
             border: none;
             font-weight: 700;
+            border-radius: 10px;
+            transition: all 0.2s ease;
         }
 
         .btn-sky:hover {
@@ -163,25 +244,45 @@
             color: #ffffff;
         }
 
-        .camera-container {
+        .scanner-frame {
             width: 100%;
             border-radius: 12px;
             overflow: hidden;
-            border: 2px solid var(--sky);
-            background-color: #121212;
+            border: 1px solid var(--border-line);
+            background-color: #181818;
             text-align: center;
-            position: relative;
+            padding: 10px;
         }
 
-        .camera-stream {
-            width: 100%;
-            height: auto;
-            max-height: 210px;
-            object-fit: cover;
+        .scanner-status-bar {
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background-color: var(--bg-soft);
+            border: 1px solid var(--border-line);
+            font-size: 0.82rem;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .search-result-item {
+            background-color: var(--bg-item);
+            border: 1px solid var(--border-line);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background-color: var(--row-hover);
         }
 
         .item-card {
-            background: var(--bg-item);
+            background-color: var(--bg-item);
             border: 1px solid var(--border-line);
             border-radius: 12px;
             padding: 12px 14px;
@@ -189,35 +290,44 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background-color 0.25s ease;
+            gap: 12px;
+            transition: background-color 0.2s ease;
+        }
+
+        .item-card:last-child {
+            margin-bottom: 0;
         }
 
         .item-name {
-            font-size: 1.02rem;
+            font-size: 0.98rem;
             font-weight: 700;
             color: var(--text-main);
         }
 
         .item-subtext {
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             color: var(--text-dim);
+            margin-top: 2px;
         }
 
         .item-price-total {
-            font-size: 0.95rem;
-            font-weight: 700;
+            font-size: 0.92rem;
+            font-weight: 800;
             color: var(--sky);
+            margin-top: 2px;
         }
 
         .btn-del {
             background: rgba(239, 68, 68, 0.12);
             color: #ef4444;
-            border: 1px solid #ef4444;
-            border-radius: 8px;
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            border-radius: 9px;
             padding: 6px 12px;
-            font-size: 0.84rem;
-            font-weight: 600;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
             transition: all 0.2s ease;
+            white-space: nowrap;
         }
 
         .btn-del:hover {
@@ -225,68 +335,60 @@
             color: #ffffff;
         }
 
-        .total-box {
-            background: var(--total-bg);
+        .checkout-panel {
+            background-color: var(--bg-panel);
             border: 1px solid var(--border-line);
             border-radius: 16px;
-            padding: 18px 16px;
-            text-align: center;
-            box-shadow: var(--shadow-card);
+            padding: 18px;
+            box-shadow: var(--shadow-soft);
         }
 
         .total-amount {
             font-size: 1.65rem;
             font-weight: 800;
-            color: var(--total-amount);
+            color: var(--sky);
             margin-top: 4px;
         }
 
         .btn-checkout {
-            background: var(--sky);
-            border: none;
+            background-color: var(--sky);
             color: #0f172a;
+            border: none;
             font-weight: 800;
-            padding: 13px;
+            padding: 12px 16px;
             border-radius: 12px;
             width: 100%;
-            font-size: 1rem;
+            font-size: 0.96rem;
             margin-top: 14px;
+            cursor: pointer;
             transition: all 0.2s ease;
         }
 
         .btn-checkout:hover {
-            background: var(--sky-dark);
+            background-color: var(--sky-dark);
             color: #ffffff;
         }
 
-        .search-result-item {
-            background: var(--bg-item);
-            border: 1px solid var(--border-line);
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-top: 8px;
-        }
-
         .modal-content-custom {
-            background-color: var(--bg-card) !important;
+            background-color: var(--bg-panel) !important;
             color: var(--text-main) !important;
             border: 1px solid var(--border-line) !important;
             border-radius: 16px;
         }
 
         .pulse-border {
-            border: 3px solid #ef4444 !important;
+            border: 2px solid #ef4444 !important;
             animation: pulse-red 1.5s infinite;
         }
 
         @keyframes pulse-red {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
             70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
             100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
 
         .receipt-card {
-            background: var(--bg-item);
+            background-color: var(--bg-item);
             border: 1px dashed var(--sky);
             border-radius: 12px;
             padding: 12px;
@@ -299,598 +401,780 @@
 </head>
 <body>
 
-<div class="app-container">
-    <!-- Header with Controls -->
-    <div class="app-header">
-        <h4><i class="fas fa-shopping-cart"></i><span data-i18n="cartTitle">စမတ် ဈေးဝယ် လှည်း</span></h4>
-
-        <div class="header-controls">
-            <button type="button" class="btn-ctrl" id="themeBtn" aria-label="Toggle theme">
-                <i class="fas fa-moon" id="themeIcon"></i>
-            </button>
-            <button type="button" class="btn-ctrl" id="langBtn">
-                <i class="fas fa-globe"></i><span id="langBtnText">English</span>
-            </button>
-        </div>
-    </div>
-
-    <!-- 1. Item Locator / Search Bar -->
-    <div class="custom-card">
-        <div class="card-title-custom">
-            <i class="fas fa-search sky-icon"></i> <span data-i18n="searchTitle">ပစ္စည်း တည်နေရာ ရှာဖွေရန်</span>
-        </div>
-        <div class="input-group">
-            <input type="text" id="searchInput" class="form-control app-input" placeholder="ဥပမာ- Coffee, ကော်ဖီ...">
-            <button type="button" class="btn btn-sky" id="searchBtn"><i class="fas fa-search"></i></button>
-        </div>
-        <div id="searchResults"></div>
-    </div>
-
-    <!-- 2. Live Camera Scanner -->
-    <div class="custom-card">
-        <div class="card-title-custom">
-            <i class="fas fa-camera sky-icon"></i> <span data-i18n="liveScanner">တိုက်ရိုက် ဘားကုတ် စကင်နာ</span>
-        </div>
-        <div class="camera-container" id="cameraBox">
-            <img src="/video_feed" class="camera-stream" alt="Camera Feed Loading...">
-        </div>
-    </div>
-
-    <!-- 3. Cart Items List -->
-    <div class="custom-card">
-        <div class="card-title-custom justify-content-between">
-            <span><i class="fas fa-list sky-icon"></i> <span data-i18n="cartHeader">ဈေးဝယ်လှည်းအတွင်းရှိ ပစ္စည်းများ</span></span>
-            <span id="item-count-badge" class="badge bg-secondary">၀ ခု</span>
-        </div>
-
-        <div id="cart-items"></div>
-    </div>
-
-    <!-- 4. Total & Checkout -->
-    <div class="total-box">
-        <div class="dim-text small fw-bold" data-i18n="totalLabel">စုစုပေါင်း ကျသင့်ငွေ</div>
-        <div class="total-amount" id="total-amount">၀ ကျပ်</div>
-
-        <button type="button" class="btn-checkout" data-bs-toggle="modal" data-bs-target="#paymentModal">
-            <i class="fas fa-wallet me-2"></i> <span data-i18n="checkoutBtn">ငွေရှင်းမည် (Shopping Complete)</span>
-        </button>
-    </div>
-</div>
-
-<!-- SCAN TO REMOVE INSTRUCTION MODAL -->
-<div class="modal fade" id="scanToRemoveModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content modal-content-custom border-danger text-center p-3">
-      <div class="modal-body">
-        <i class="fas fa-barcode text-danger display-3 mb-3"></i>
-        <h4 class="fw-bold text-danger mb-2" data-i18n="scanRemoveTitle">ပစ္စည်း ဖျက်ရန် စကင်ဖတ်ပါ</h4>
-        <p class="dim-text fs-6 mb-3">
-            <span data-i18n="scanRemoveDesc1">ကျေးဇူးပြု၍ မလိုချင်သော</span>
-            <strong class="text-warning" id="targetRemoveItemName">"..."</strong>
-            <span data-i18n="scanRemoveDesc2">၏ Barcode ကို စကင်နာတွင် ပြပေးပါ။</span>
-        </p>
-        <div class="alert alert-secondary small py-2 mb-3">
-            <i class="fas fa-info-circle me-1"></i> <span data-i18n="scanRemoveNote">Barcode စကင်ဖတ်လိုက်သည်နှင့် ၁ ခု လျော့သွားပါမည်။</span>
-        </div>
-        <button type="button" class="btn btn-outline-secondary w-100 fw-bold rounded-pill" id="cancelRemoveBtn">
-            <i class="fas fa-times me-1"></i> <span data-i18n="cancelBtn">မဖျက်တော့ပါ (Cancel)</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Payment Upload Modal -->
-<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content modal-content-custom">
-      <div class="modal-header" style="border-color: var(--border-line);">
-        <h5 class="modal-title fw-bold"><i class="fas fa-file-invoice-dollar sky-icon me-2"></i><span data-i18n="modalTitle">ငွေလွှဲစလစ် တင်သွင်းရန်</span></h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <p class="small dim-text" data-i18n="modalDesc">KPay / WavePay ဖြင့် ငွေလွှဲထားသော စလစ်ဓာတ်ပုံ (Payment Slip Image) ကို Upload တင်ပေးပါ -</p>
-        <form id="paymentForm">
-            <input type="file" id="slipInput" accept="image/*" class="form-control app-input mb-3" required>
-            <button type="submit" class="btn btn-sky w-100 py-2" data-i18n="uploadBtn">စလစ်တင်မည် (Upload & Confirm)</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- CUSTOM ALERT MODAL -->
-<div class="modal fade" id="customAlertModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content modal-content-custom">
-      <div class="modal-header" style="border-color: var(--border-line);">
-        <h5 class="modal-title fw-bold"><i class="fas fa-shopping-cart sky-icon me-2"></i>Shop & Go</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center py-4 fs-6" id="customAlertMessage"></div>
-      <div class="modal-footer justify-content-center" style="border-color: var(--border-line);">
-        <button type="button" class="btn btn-sky px-4 rounded-pill" data-bs-dismiss="modal">OK</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- SUCCESS / RECEIPT MODAL -->
-<div class="modal fade" id="thankYouModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content modal-content-custom border-success p-3">
-      <div class="modal-body text-center">
-        <i class="fas fa-check-circle text-success display-3 mb-2"></i>
-        <h4 class="fw-bold text-success mb-3" data-i18n="shoppingComplete">ဈေးဝယ်ယူမှု ပြီးစီးပါပြီ</h4>
-
-        <div class="receipt-card text-start mb-3">
-            <div class="text-center fw-bold pb-2 mb-2" style="color: var(--sky); border-bottom: 1px dashed var(--border-line);">
-                <i class="fas fa-receipt me-1"></i> <span data-i18n="receiptTitle">ဝယ်ယူမှု ပြေစာ (Receipt)</span>
-            </div>
-
-            <div id="receipt-items-list" class="small mb-2" style="max-height: 180px; overflow-y: auto;"></div>
-
-            <hr class="my-2" style="border-color: var(--border-line);">
-
-            <div class="d-flex justify-content-between align-items-center fw-bold fs-6">
-                <span data-i18n="totalLabel">စုစုပေါင်း ကျသင့်ငွေ</span>
-                <span class="fs-5" style="color: var(--total-amount);" id="receipt-total-amount">၀ ကျပ်</span>
-            </div>
-        </div>
-
-        <h6 class="fw-bold mb-1" style="color: var(--sky);" data-i18n="thanksText">Shop & Go ကို ရွေးချယ် အသုံးပြုပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်</h6>
-        <p class="fw-bold fs-6 mb-3" data-i18n="haveNiceDay">သာယာသော နေ့ရက်လေး ဖြစ်ပါစေ 😊</p>
-
-        <button type="button" class="btn btn-success btn-lg w-100 fw-bold rounded-pill" id="closeReceiptBtn">OK</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    function toMyanmarDigits(inputStr) {
-        if (inputStr === null || inputStr === undefined) return '';
-        const enToMm = { '0': '၀', '1': '၁', '2': '၂', '3': '၃', '4': '၄', '5': '၅', '6': '၆', '7': '၇', '8': '၈', '9': '၉' };
-        return inputStr.toString().replace(/[0-9]/g, digit => enToMm[digit]);
-    }
-
-    const itemDictionary = {
-        'အင်္ကျီ': { en: 'Shirt', my: 'အင်္ကျီ' },
-        'Shirt': { en: 'Shirt', my: 'အင်္ကျီ' },
-        'ကော်ဖီ': { en: 'Coffee', my: 'ကော်ဖီ' },
-        'Coffee': { en: 'Coffee', my: 'ကော်ဖီ' },
-        'NORITA seaweed': { en: 'NORITA seaweed', my: 'နိုရီတာ ရေညှိ' },
-        'နိုရီတာ ရေညှိ': { en: 'NORITA seaweed', my: 'နိုရီတာ ရေညှိ' },
-        'SP Bakery': { en: 'SP Bakery', my: 'အက်စ်ပီ ပေါင်မုန့်' },
-        'SP bakery': { en: 'SP bakery', my: 'အက်စ်ပီပေါင်မုန့်' },
-        'အက်စ်ပီ ပေါင်မုန့်': { en: 'SP Bakery', my: 'အက်စ်ပီ ပေါင်မုန့်' },
-        'MAMA Noodles': { en: 'MAMA Noodles', my: 'မားမားခေါက်ဆွဲ' },
-        'မားမားခေါက်ဆွဲ': { en: 'MAMA Noodles', my: 'မားမားခေါက်ဆွဲ' },
-        'LEBELAGE Moisturizer': { en: 'LEBELAGE Moisturizer', my: 'လက်ဘလေ့ချ် ရေဓါတ်ဖြည့်ခရင်မ်' },
-        'Fun.O biscuit': { en: 'Fun.O biscuit', my: 'ဖန်အို ဘီစကစ်' },
-        'ဖန်အို ဘီစကစ်': { en: 'Fun.O biscuit', my: 'ဖန်အို ဘီစကစ်' },
-        'Keystudio power supply': { en: 'Keystudio power supply', my: 'ကီးစတူဒီယို အားသွင်းကြိုး' },
-        'Ticky Chocolate tick': { en: 'Ticky Chocolate tick', my: 'တစ်ကီ ချောကလက်ချောင်း' },
-        'တစ်ကီ ချောကလက်ချောင်း': { en: 'Ticky Chocolate tick', my: 'တစ်ကီ ချောကလက်ချောင်း' },
-        'Smile wet tissues': { en: 'Smile wet tissues', my: 'စမိုင်းလ် တစ်ရှူးစို' },
-        'Press on nail': { en: 'Press on nail', my: 'လက်သည်းအတု' },
-        'လက်သည်းအတု': { en: 'Press on nail', my: 'လက်သည်းအတု' },
-        'Notebook': { en: 'Notebook', my: 'မှတ်စုစာအုပ်' },
-        'မှတ်စုစာအုပ်': { en: 'Notebook', my: 'မှတ်စုစာအုပ်' }
-    };
-
-    function translateProductName(itemObj, targetLang) {
-        if (!itemObj) return '';
-        if (targetLang === 'en' && itemObj.name_en) return itemObj.name_en;
-        if (targetLang === 'my' && itemObj.name_mm) return itemObj.name_mm;
-
-        const rawName = (typeof itemObj === 'string') ? itemObj : (itemObj.name || itemObj.name_mm || '');
-        const trimmedName = rawName.trim();
-
-        if (itemDictionary[trimmedName]) {
-            return itemDictionary[trimmedName][targetLang];
-        }
-
-        if (targetLang === 'en') {
-            if (trimmedName.includes('အင်္ကျီ')) return trimmedName.replace('အင်္ကျီ', 'Shirt');
-            if (trimmedName.includes('ကော်ဖီ')) return trimmedName.replace('ကော်ဖီ', 'Coffee');
-        } else if (targetLang === 'my') {
-            if (trimmedName.toLowerCase().includes('shirt')) return 'အင်္ကျီ';
-            if (trimmedName.toLowerCase().includes('coffee')) return 'ကော်ဖီ';
-        }
-
-        return rawName;
-    }
-
-    const translations = {
-        my: {
-            cartTitle: "စမတ် ဈေးဝယ် လှည်း",
-            searchTitle: "ပစ္စည်း တည်နေရာ ရှာဖွေရန်",
-            searchPlaceholder: "ဥပမာ- Coffee, ကော်ဖီ...",
-            noResults: "ရှာဖွေသော ပစ္စည်း မရှိပါ။",
-            liveScanner: "တိုက်ရိုက် ဘားကုတ် စကင်နာ",
-            cartHeader: "ဈေးဝယ်လှည်းအတွင်းရှိ ပစ္စည်းများ",
-            emptyCart: "Barcode ဖတ်ပြီး ပစ္စည်းများ ထည့်ပါ...",
-            totalLabel: "စုစုပေါင်း ကျသင့်ငွေ",
-            checkoutBtn: "ငွေရှင်းမည် (Shopping Complete)",
-            modalTitle: "ငွေလွှဲစလစ် တင်သွင်းရန်",
-            modalDesc: "KPay / WavePay ဖြင့် ငွေလွှဲထားသော စလစ်ဓာတ်ပုံ (Payment Slip Image) ကို Upload တင်ပေးပါ -",
-            uploadBtn: "စလစ်တင်မည် (Upload & Confirm)",
-            langBtnText: "English",
-            currency: "ကျပ်",
-            unit: "ခု",
-            deleteBtn: "Delete",
-            scanRemoveTitle: "ပစ္စည်း ဖျက်ရန် စကင်ဖတ်ပါ",
-            scanRemoveDesc1: "ကျေးဇူးပြု၍ မလိုချင်သော",
-            scanRemoveDesc2: "၏ Barcode ကို စကင်နာတွင် ပြပေးပါ။",
-            scanRemoveNote: "Barcode စကင်ဖတ်လိုက်သည်နှင့် ၁ ခု လျော့သွားပါမည်။",
-            cancelBtn: "မဖျက်တော့ပါ (Cancel)",
-            rejectedMsg: "သင့် ငွေလွှဲစလစ်ကို Admin မှ ငြင်းပယ်လိုက်ပါသည်။ ကျေးဇူးပြု၍ ပြန်လည် စစ်ဆေးပါ။",
-            shoppingComplete: "ဈေးဝယ်ယူမှု ပြီးစီးပါပြီ",
-            receiptTitle: "ဝယ်ယူမှု ပြေစာ (Receipt)",
-            thanksText: "Shop & Go ကို ရွေးချယ် အသုံးပြုပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်",
-            haveNiceDay: "သာယာသော နေ့ရက်လေး ဖြစ်ပါစေ 😊"
-        },
-        en: {
-            cartTitle: "Smart Trolley Cart",
-            searchTitle: "Search Product Location",
-            searchPlaceholder: "e.g., Coffee, Shirt...",
-            noResults: "No products found.",
-            liveScanner: "Live Barcode Scanner",
-            cartHeader: "Items in Shopping Cart",
-            emptyCart: "Scan barcodes to add items...",
-            totalLabel: "Total Amount",
-            checkoutBtn: "Shopping Complete (Checkout)",
-            modalTitle: "Upload Payment Slip",
-            modalDesc: "Please upload your KPay / WavePay payment slip image:",
-            uploadBtn: "Upload Slip & Confirm",
-            langBtnText: "မြန်မာ",
-            currency: "MMK",
-            unit: "Items",
-            deleteBtn: "Delete",
-            scanRemoveTitle: "Scan Barcode to Remove",
-            scanRemoveDesc1: "Please scan the barcode of",
-            scanRemoveDesc2: "to remove 1 unit.",
-            scanRemoveNote: "Scanning the barcode will reduce the item count by 1.",
-            cancelBtn: "Cancel Removal",
-            rejectedMsg: "Your payment slip was rejected by Admin. Please check again.",
-            shoppingComplete: "Shopping Complete!",
-            receiptTitle: "Purchase Receipt",
-            thanksText: "Thanks for choosing Shop & Go.",
-            haveNiceDay: "Have a nice day 😊"
-        }
-    };
-
-    let currentLang = localStorage.getItem('trolley_lang') || 'my';
-    let currentTheme = localStorage.getItem('shopgo_admin_mode') || localStorage.getItem('trolley_theme') || 'light';
-    let lastCartData = null;
-    let savedReceiptData = null;
-    let isWaitingForScanRemove = false;
-    let scanRemoveModalObj = null;
-
-    function updateLanguageUI() {
-        localStorage.setItem('trolley_lang', currentLang);
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[currentLang][key]) {
-                el.innerText = translations[currentLang][key];
-            }
-        });
-        document.getElementById('searchInput').placeholder = translations[currentLang].searchPlaceholder;
-        document.getElementById('langBtnText').innerText = translations[currentLang].langBtnText;
-        if (lastCartData) renderCart(lastCartData);
-        searchItem();
-    }
-
-    function toggleLanguage() {
-        currentLang = (currentLang === 'my') ? 'en' : 'my';
-        updateLanguageUI();
-    }
-
-    function applyTheme() {
-        const icon = document.getElementById('themeIcon');
-        const isDark = currentTheme === 'dark';
-        document.body.classList.toggle('dark-mode', isDark);
-        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-        localStorage.setItem('trolley_theme', currentTheme);
-        localStorage.setItem('shopgo_admin_mode', currentTheme);
-    }
-
-    function toggleTheme() {
-        currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
-        applyTheme();
-    }
-
-    function searchItem() {
-        const query = document.getElementById('searchInput').value.trim();
-        const resultsDiv = document.getElementById('searchResults');
-        const lang = translations[currentLang];
-
-        if (query.length === 0) {
-            resultsDiv.innerHTML = '';
-            return;
-        }
-
-        fetch(`/search_product?q=${encodeURIComponent(query)}`)
-            .then(res => res.json())
-            .then(data => {
-                if (!Array.isArray(data) || data.length === 0) {
-                    resultsDiv.innerHTML = `<small class="dim-text d-block py-2 text-center">${lang.noResults}</small>`;
-                    return;
-                }
-
-                resultsDiv.innerHTML = data.map(item => {
-                    const displayName = translateProductName(item, currentLang);
-                    const displayLocation = (currentLang === 'my' && item.location_mm) ? item.location_mm : item.location;
-                    const rawPrice = Number(item.price || 0).toLocaleString();
-                    const displayPrice = (currentLang === 'my') ? (item.price_mm ? item.price_mm : toMyanmarDigits(rawPrice)) : rawPrice;
-
-                    return `
-                        <div class="search-result-item d-flex justify-content-between align-items-center">
-                            <div>
-                                <div class="fw-bold">${displayName}</div>
-                                <small style="color: var(--sky);"><i class="fas fa-map-marker-alt me-1"></i>${displayLocation}</small>
-                            </div>
-                            <div class="fw-bold small" style="color: var(--total-amount);">${displayPrice} ${lang.currency}</div>
-                        </div>`;
-                }).join('');
-            })
-            .catch(err => console.error("Search error:", err));
-    }
-
-    function startScanToRemove(rawName, displayName) {
-        isWaitingForScanRemove = true;
-        document.getElementById('targetRemoveItemName').innerText = `"${displayName}"`;
-        document.getElementById('cameraBox').classList.add('pulse-border');
-
-        fetch('/set_scan_mode', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mode: 'remove', target: rawName })
-        }).catch(err => console.error("Error setting remove mode:", err));
-
-        const modalEl = document.getElementById('scanToRemoveModal');
-        scanRemoveModalObj = new bootstrap.Modal(modalEl);
-        scanRemoveModalObj.show();
-    }
-
-    function cancelScanToRemove() {
-        isWaitingForScanRemove = false;
-        document.getElementById('cameraBox').classList.remove('pulse-border');
-
-        fetch('/set_scan_mode', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mode: 'add', target: '' })
-        }).catch(err => console.error("Error resetting scan mode:", err));
-
-        if (scanRemoveModalObj) {
-            scanRemoveModalObj.hide();
-        }
-    }
-
-    function fetchCartData() {
-        fetch('/cart_data')
-            .then(res => res.json())
-            .then(data => {
-                if (isWaitingForScanRemove && lastCartData && JSON.stringify(lastCartData.items) !== JSON.stringify(data.items)) {
-                    isWaitingForScanRemove = false;
-                    document.getElementById('cameraBox').classList.remove('pulse-border');
-                    if (scanRemoveModalObj) scanRemoveModalObj.hide();
-                }
-
-                if (data && data.items && data.items.length > 0) {
-                    savedReceiptData = JSON.parse(JSON.stringify(data));
-                }
-
-                lastCartData = data;
-                renderCart(data);
-            })
-            .catch(err => console.error("Error fetching cart:", err));
-    }
-
-    function renderCart(data) {
-        const cartContainer = document.getElementById('cart-items');
-        const totalElement = document.getElementById('total-amount');
-        const badgeElement = document.getElementById('item-count-badge');
-        const lang = translations[currentLang];
-
-        const totalItemsCount = data.items ? data.items.length : 0;
-        const badgeCountStr = (currentLang === 'my') ? toMyanmarDigits(totalItemsCount) : totalItemsCount;
-        badgeElement.innerText = badgeCountStr + ' ' + lang.unit;
-
-        const rawTotalFormatted = Number(data.total || 0).toLocaleString();
-        const displayTotal = (currentLang === 'my')
-            ? (data.total_mm ? data.total_mm : toMyanmarDigits(rawTotalFormatted))
-            : rawTotalFormatted;
-        totalElement.innerText = displayTotal + ' ' + lang.currency;
-
-        if (!data.items || data.items.length === 0) {
-            cartContainer.innerHTML = `
-                <div class="text-center dim-text py-4">
-                    <i class="fas fa-barcode fa-2x mb-2 d-block"></i>
-                    <small>${lang.emptyCart}</small>
-                </div>`;
-            return;
-        }
-
-        const grouped = {};
-        data.items.forEach(item => {
-            const rawName = item.name || item.name_mm || 'Item';
-            const key = item.barcode || item.id || translateProductName(item, 'en');
-            if (!grouped[key]) {
-                grouped[key] = {
-                    rawItem: item,
-                    rawName: rawName,
-                    count: 0,
-                    unitPrice: Number(item.price || 0),
-                    totalPrice: 0
-                };
-            }
-            grouped[key].count += 1;
-            grouped[key].totalPrice += Number(item.price || 0);
-        });
-
-        cartContainer.innerHTML = Object.values(grouped).map(info => {
-            let unitPriceStr = info.unitPrice.toLocaleString();
-            let totalPriceStr = info.totalPrice.toLocaleString();
-            let countStr = info.count;
-            const displayName = translateProductName(info.rawItem, currentLang);
-
-            if (currentLang === 'my') {
-                unitPriceStr = toMyanmarDigits(unitPriceStr);
-                totalPriceStr = toMyanmarDigits(totalPriceStr);
-                countStr = toMyanmarDigits(countStr);
-            }
-
-            return `
-            <div class="item-card">
-                <div>
-                    <div class="item-name">${displayName}</div>
-                    <div class="item-subtext">${unitPriceStr} ${lang.currency} × ${countStr}</div>
-                    <div class="item-price-total">${totalPriceStr} ${lang.currency}</div>
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <div class="brand-pill">
+                    <span class="brand-icon"><i class="fas fa-cart-shopping"></i></span>
+                    <span data-i18n="cartTitle">စမတ် ဈေးဝယ် လှည်း</span>
                 </div>
-                <div>
-                    <button type="button" class="btn-del js-remove-item" data-raw-name="${encodeURIComponent(info.rawName)}" data-display-name="${encodeURIComponent(displayName)}">
-                        <i class="fas fa-trash-alt me-1"></i> ${lang.deleteBtn}
+                <span class="live-badge">
+                    <span class="live-dot"></span>
+                    <span>Trolley Live</span>
+                </span>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn-ghost" id="themeBtn" aria-label="Toggle theme">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span id="themeBtnText">Dark</span>
+                </button>
+                <button type="button" class="btn-ghost" id="langBtn">
+                    <i class="fas fa-globe"></i>
+                    <span id="langBtnText">English</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace-wrap">
+
+        <!-- Quick KPI Summary Strip -->
+        <section class="summary-strip">
+            <div class="summary-box">
+                <div class="summary-label" data-i18n="cartHeader">ဈေးဝယ်လှည်းအတွင်းရှိ ပစ္စည်းများ</div>
+                <div class="summary-val" id="kpi-item-count">၀ ခု</div>
+                <small class="dim-text" data-i18n="kpiCartSub">လက်ရှိ ထည့်ထားသော အရေအတွက်</small>
+            </div>
+            <div class="summary-box">
+                <div class="summary-label" data-i18n="totalLabel">စုစုပေါင်း ကျသင့်ငွေ</div>
+                <div class="summary-val sky-text" id="kpi-total-amount">၀ ကျပ်</div>
+                <small class="sky-text fw-semibold" data-i18n="kpiTotalSub">တိုက်ရိုက် တွက်ချက်မှု</small>
+            </div>
+            <div class="summary-box d-none d-md-block">
+                <div class="summary-label" data-i18n="scannerLabel">Barcode Scanner</div>
+                <div class="summary-val" id="kpi-cam-state">Ready</div>
+                <small class="dim-text" data-i18n="kpiCamSub">Browser Camera Mode</small>
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <!-- Left Column: Locator + Live Barcode Scanner -->
+            <div class="col-lg-6">
+                <!-- 1. Item Locator -->
+                <div class="panel-box">
+                    <div class="panel-head">
+                        <span><i class="fas fa-search sky-text me-2"></i><span data-i18n="searchTitle">ပစ္စည်း တည်နေရာ ရှာဖွေရန်</span></span>
+                    </div>
+                    <div class="panel-body-pad">
+                        <div class="input-group">
+                            <input type="text" id="searchInput" class="form-control input-clean" placeholder="ဥပမာ- Coffee, ကော်ဖီ...">
+                            <button type="button" class="btn btn-sky px-3 ms-2" id="searchBtn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        <div id="searchResults"></div>
+                    </div>
+                </div>
+
+                <!-- 2. Live Browser Camera Scanner -->
+                <div class="panel-box">
+                    <div class="panel-head">
+                        <span><i class="fas fa-barcode sky-text me-2"></i><span data-i18n="liveScanner">တိုက်ရိုက် ဘားကုတ် စကင်နာ</span></span>
+                        <button type="button" class="btn btn-sm btn-sky px-3 rounded-pill" id="toggleCamBtn">
+                            <i class="fas fa-video me-1"></i><span id="toggleCamLabel">Camera</span>
+                        </button>
+                    </div>
+                    <div class="panel-body-pad">
+                        <div class="scanner-frame" id="cameraBox">
+                            <div id="qr-reader" style="width: 100%;"></div>
+                            <div class="scanner-status-bar" id="camStatusBar">
+                                <i class="fas fa-circle-info sky-text"></i>
+                                <span id="camStatusText">Camera ခလုတ်ကို နှိပ်ပြီး ဖွင့်ပါ (Browser Camera Permission ခွင့်ပြုပါ)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Cart Items + Checkout -->
+            <div class="col-lg-6">
+                <!-- 3. Cart Items List -->
+                <div class="panel-box">
+                    <div class="panel-head">
+                        <span><i class="fas fa-list sky-text me-2"></i><span data-i18n="cartHeader">ဈေးဝယ်လှည်းအတွင်းရှိ ပစ္စည်းများ</span></span>
+                        <span id="item-count-badge" class="badge rounded-pill bg-secondary">၀ ခု</span>
+                    </div>
+                    <div class="panel-body-pad" id="cart-items"></div>
+                </div>
+
+                <!-- 4. Total & Checkout -->
+                <div class="checkout-panel">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="dim-text small fw-bold" data-i18n="totalLabel">စုစုပေါင်း ကျသင့်ငွေ</div>
+                            <div class="total-amount" id="total-amount">၀ ကျပ်</div>
+                        </div>
+                        <span class="live-badge">
+                            <i class="fas fa-shield-halved"></i>
+                            <span data-i18n="slipVerifyTag">Slip Verification</span>
+                        </span>
+                    </div>
+
+                    <button type="button" class="btn-checkout" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                        <i class="fas fa-wallet me-2"></i> <span data-i18n="checkoutBtn">ငွေရှင်းမည် (Shopping Complete)</span>
                     </button>
                 </div>
-            </div>`;
-        }).join('');
-    }
+            </div>
+        </div>
+    </main>
 
-    function showAlert(message) {
-        document.getElementById('customAlertMessage').innerText = message;
-        const alertModal = new bootstrap.Modal(document.getElementById('customAlertModal'));
-        alertModal.show();
-    }
+    <!-- SCAN TO REMOVE INSTRUCTION MODAL -->
+    <div class="modal fade" id="scanToRemoveModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom border-danger text-center p-3">
+                <div class="modal-body">
+                    <i class="fas fa-barcode text-danger display-3 mb-3"></i>
+                    <h4 class="fw-bold text-danger mb-2" data-i18n="scanRemoveTitle">ပစ္စည်း ဖျက်ရန် စကင်ဖတ်ပါ</h4>
+                    <p class="dim-text fs-6 mb-3">
+                        <span data-i18n="scanRemoveDesc1">ကျေးဇူးပြု၍ မလိုချင်သော</span>
+                        <strong class="text-warning" id="targetRemoveItemName">"..."</strong>
+                        <span data-i18n="scanRemoveDesc2">၏ Barcode ကို စကင်နာတွင် ပြပေးပါ။</span>
+                    </p>
+                    <div class="alert alert-secondary small py-2 mb-3">
+                        <i class="fas fa-info-circle me-1"></i> <span data-i18n="scanRemoveNote">Barcode စကင်ဖတ်လိုက်သည်နှင့် ၁ ခု လျော့သွားပါမည်။</span>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary w-100 fw-bold rounded-pill" id="cancelRemoveBtn">
+                        <i class="fas fa-times me-1"></i> <span data-i18n="cancelBtn">မဖျက်တော့ပါ (Cancel)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    document.getElementById('paymentForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        const fileInput = document.getElementById('slipInput');
-        if (fileInput.files.length === 0) return;
+    <!-- Payment Upload Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header" style="border-color: var(--border-line);">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-file-invoice-dollar sky-text me-2"></i><span data-i18n="modalTitle">ငွေလွှဲစလစ် တင်သွင်းရန်</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small dim-text" data-i18n="modalDesc">KPay / WavePay ဖြင့် ငွေလွှဲထားသော စလစ်ဓာတ်ပုံ (Payment Slip Image) ကို Upload တင်ပေးပါ -</p>
+                    <form id="paymentForm">
+                        <input type="file" id="slipInput" accept="image/*" class="form-control input-clean mb-3" required>
+                        <button type="submit" class="btn btn-sky w-100 py-2" data-i18n="uploadBtn">စလစ်တင်မည် (Upload & Confirm)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        const formData = new FormData();
-        formData.append('slip', fileInput.files[0]);
+    <!-- CUSTOM ALERT MODAL -->
+    <div class="modal fade" id="customAlertModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header" style="border-color: var(--border-line);">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-shopping-cart sky-text me-2"></i>Shop & Go</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4 fs-6" id="customAlertMessage"></div>
+                <div class="modal-footer justify-content-center" style="border-color: var(--border-line);">
+                    <button type="button" class="btn btn-sky px-4 rounded-pill" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        fetch('/submit_payment', {
-            method: 'POST',
-            body: formData
-        })
-        .then(res => res.json())
-        .then(res => {
-            if (res.status === 'success') {
-                if (res.payment_id) {
-                    localStorage.setItem('pending_payment_id', res.payment_id);
-                }
-                document.getElementById('paymentForm').reset();
-                const payModalEl = document.getElementById('paymentModal');
-                const payModal = bootstrap.Modal.getInstance(payModalEl);
-                if (payModal) payModal.hide();
-                showAlert(res.message);
-            } else {
-                showAlert(res.message);
+    <!-- SUCCESS / RECEIPT MODAL -->
+    <div class="modal fade" id="thankYouModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom border-success p-3">
+                <div class="modal-body text-center">
+                    <i class="fas fa-check-circle text-success display-3 mb-2"></i>
+                    <h4 class="fw-bold text-success mb-3" data-i18n="shoppingComplete">ဈေးဝယ်ယူမှု ပြီးစီးပါပြီ</h4>
+
+                    <div class="receipt-card text-start mb-3">
+                        <div class="text-center fw-bold pb-2 mb-2" style="color: var(--sky); border-bottom: 1px dashed var(--border-line);">
+                            <i class="fas fa-receipt me-1"></i> <span data-i18n="receiptTitle">ဝယ်ယူမှု ပြေစာ (Receipt)</span>
+                        </div>
+
+                        <div id="receipt-items-list" class="small mb-2" style="max-height: 180px; overflow-y: auto;"></div>
+
+                        <hr class="my-2" style="border-color: var(--border-line);">
+
+                        <div class="d-flex justify-content-between align-items-center fw-bold fs-6">
+                            <span data-i18n="totalLabel">စုစုပေါင်း ကျသင့်ငွေ</span>
+                            <span class="fs-5 sky-text" id="receipt-total-amount">၀ ကျပ်</span>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-1 sky-text" data-i18n="thanksText">Shop & Go ကို ရွေးချယ် အသုံးပြုပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်</h6>
+                    <p class="fw-bold fs-6 mb-3" data-i18n="haveNiceDay">သာယာသော နေ့ရက်လေး ဖြစ်ပါစေ 😊</p>
+
+                    <button type="button" class="btn btn-success btn-lg w-100 fw-bold rounded-pill" id="closeReceiptBtn">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script>
+        function toMyanmarDigits(inputStr) {
+            if (inputStr === null || inputStr === undefined) return '';
+            const enToMm = { '0': '၀', '1': '၁', '2': '၂', '3': '၃', '4': '၄', '5': '၅', '6': '၆', '7': '၇', '8': '၈', '9': '၉' };
+            return inputStr.toString().replace(/[0-9]/g, digit => enToMm[digit]);
+        }
+
+        const itemDictionary = {
+            'အင်္ကျီ': { en: 'Shirt', my: 'အင်္ကျီ' },
+            'Shirt': { en: 'Shirt', my: 'အင်္ကျီ' },
+            'ကော်ဖီ': { en: 'Coffee', my: 'ကော်ဖီ' },
+            'Coffee': { en: 'Coffee', my: 'ကော်ဖီ' },
+            'NORITA seaweed': { en: 'NORITA seaweed', my: 'နိုရီတာ ရေညှိ' },
+            'နိုရီတာ ရေညှိ': { en: 'NORITA seaweed', my: 'နိုရီတာ ရေညှိ' },
+            'SP Bakery': { en: 'SP Bakery', my: 'အက်စ်ပီ ပေါင်မုန့်' },
+            'SP bakery': { en: 'SP bakery', my: 'အက်စ်ပီပေါင်မုန့်' },
+            'အက်စ်ပီ ပေါင်မုန့်': { en: 'SP Bakery', my: 'အက်စ်ပီ ပေါင်မုန့်' },
+            'MAMA Noodles': { en: 'MAMA Noodles', my: 'မားမားခေါက်ဆွဲ' },
+            'မားမားခေါက်ဆွဲ': { en: 'MAMA Noodles', my: 'မားမားခေါက်ဆွဲ' },
+            'LEBELAGE Moisturizer': { en: 'LEBELAGE Moisturizer', my: 'လက်ဘလေ့ချ် ရေဓါတ်ဖြည့်ခရင်မ်' },
+            'Fun.O biscuit': { en: 'Fun.O biscuit', my: 'ဖန်အို ဘီစကစ်' },
+            'ဖန်အို ဘီစကစ်': { en: 'Fun.O biscuit', my: 'ဖန်အို ဘီစကစ်' },
+            'Keystudio power supply': { en: 'Keystudio power supply', my: 'ကီးစတူဒီယို အားသွင်းကြိုး' },
+            'Ticky Chocolate tick': { en: 'Ticky Chocolate tick', my: 'တစ်ကီ ချောကလက်ချောင်း' },
+            'တစ်ကီ ချောကလက်ချောင်း': { en: 'Ticky Chocolate tick', my: 'တစ်ကီ ချောကလက်ချောင်း' },
+            'Smile wet tissues': { en: 'Smile wet tissues', my: 'စမိုင်းလ် တစ်ရှူးစို' },
+            'Press on nail': { en: 'Press on nail', my: 'လက်သည်းအတု' },
+            'လက်သည်းအတု': { en: 'Press on nail', my: 'လက်သည်းအတု' },
+            'Notebook': { en: 'Notebook', my: 'မှတ်စုစာအုပ်' },
+            'မှတ်စုစာအုပ်': { en: 'Notebook', my: 'မှတ်စုစာအုပ်' }
+        };
+
+        function translateProductName(itemObj, targetLang) {
+            if (!itemObj) return '';
+            if (targetLang === 'en' && itemObj.name_en) return itemObj.name_en;
+            if (targetLang === 'my' && itemObj.name_mm) return itemObj.name_mm;
+
+            const rawName = (typeof itemObj === 'string') ? itemObj : (itemObj.name || itemObj.name_mm || '');
+            const trimmedName = rawName.trim();
+
+            if (itemDictionary[trimmedName]) {
+                return itemDictionary[trimmedName][targetLang];
             }
-        })
-        .catch(err => {
-            console.error("Payment submit error:", err);
-            showAlert("Failed to submit payment. Please try again.");
-        });
-    });
 
-    function checkPendingPaymentStatus() {
-        const pendingId = localStorage.getItem('pending_payment_id');
-        if (!pendingId) return;
+            if (targetLang === 'en') {
+                if (trimmedName.includes('အင်္ကျီ')) return trimmedName.replace('အင်္ကျီ', 'Shirt');
+                if (trimmedName.includes('ကော်ဖီ')) return trimmedName.replace('ကော်ဖီ', 'Coffee');
+            } else if (targetLang === 'my') {
+                if (trimmedName.toLowerCase().includes('shirt')) return 'အင်္ကျီ';
+                if (trimmedName.toLowerCase().includes('coffee')) return 'ကော်ဖီ';
+            }
 
-        fetch(`/check_payment_status/${pendingId}`)
+            return rawName;
+        }
+
+        const translations = {
+            my: {
+                cartTitle: "စမတ် ဈေးဝယ် လှည်း",
+                searchTitle: "ပစ္စည်း တည်နေရာ ရှာဖွေရန်",
+                searchPlaceholder: "ဥပမာ- Coffee, ကော်ဖီ...",
+                noResults: "ရှာဖွေသော ပစ္စည်း မရှိပါ။",
+                liveScanner: "တိုက်ရိုက် ဘားကုတ် စကင်နာ",
+                scannerLabel: "စကင်နာ အခြေအနေ",
+                cartHeader: "ဈေးဝယ်လှည်းအတွင်းရှိ ပစ္စည်းများ",
+                kpiCartSub: "လက်ရှိ ထည့်ထားသော အရေအတွက်",
+                kpiTotalSub: "တိုက်ရိုက် တွက်ချက်မှု",
+                kpiCamSub: "Browser Camera Mode",
+                slipVerifyTag: "Slip Verification",
+                emptyCart: "Barcode ဖတ်ပြီး ပစ္စည်းများ ထည့်ပါ...",
+                totalLabel: "စုစုပေါင်း ကျသင့်ငွေ",
+                checkoutBtn: "ငွေရှင်းမည် (Shopping Complete)",
+                modalTitle: "ငွေလွှဲစလစ် တင်သွင်းရန်",
+                modalDesc: "KPay / WavePay ဖြင့် ငွေလွှဲထားသော စလစ်ဓာတ်ပုံ (Payment Slip Image) ကို Upload တင်ပေးပါ -",
+                uploadBtn: "စလစ်တင်မည် (Upload & Confirm)",
+                langBtnText: "English",
+                currency: "ကျပ်",
+                unit: "ခု",
+                deleteBtn: "Delete",
+                scanRemoveTitle: "ပစ္စည်း ဖျက်ရန် စကင်ဖတ်ပါ",
+                scanRemoveDesc1: "ကျေးဇူးပြု၍ မလိုချင်သော",
+                scanRemoveDesc2: "၏ Barcode ကို စကင်နာတွင် ပြပေးပါ။",
+                scanRemoveNote: "Barcode စကင်ဖတ်လိုက်သည်နှင့် ၁ ခု လျော့သွားပါမည်။",
+                cancelBtn: "မဖျက်တော့ပါ (Cancel)",
+                rejectedMsg: "သင့် ငွေလွှဲစလစ်ကို Admin မှ ငြင်းပယ်လိုက်ပါသည်။ ကျေးဇူးပြု၍ ပြန်လည် စစ်ဆေးပါ။",
+                shoppingComplete: "ဈေးဝယ်ယူမှု ပြီးစီးပါပြီ",
+                receiptTitle: "ဝယ်ယူမှု ပြေစာ (Receipt)",
+                thanksText: "Shop & Go ကို ရွေးချယ် အသုံးပြုပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်",
+                haveNiceDay: "သာယာသော နေ့ရက်လေး ဖြစ်ပါစေ 😊"
+            },
+            en: {
+                cartTitle: "Smart Trolley Cart",
+                searchTitle: "Search Product Location",
+                searchPlaceholder: "e.g., Coffee, Shirt...",
+                noResults: "No products found.",
+                liveScanner: "Live Barcode Scanner",
+                scannerLabel: "Scanner Status",
+                cartHeader: "Items in Shopping Cart",
+                kpiCartSub: "Current trolley item count",
+                kpiTotalSub: "Live cart calculation",
+                kpiCamSub: "Browser Camera Mode",
+                slipVerifyTag: "Slip Verification",
+                emptyCart: "Scan barcodes to add items...",
+                totalLabel: "Total Amount",
+                checkoutBtn: "Shopping Complete (Checkout)",
+                modalTitle: "Upload Payment Slip",
+                modalDesc: "Please upload your KPay / WavePay payment slip image:",
+                uploadBtn: "Upload Slip & Confirm",
+                langBtnText: "မြန်မာ",
+                currency: "MMK",
+                unit: "Items",
+                deleteBtn: "Delete",
+                scanRemoveTitle: "Scan Barcode to Remove",
+                scanRemoveDesc1: "Please scan the barcode of",
+                scanRemoveDesc2: "to remove 1 unit.",
+                scanRemoveNote: "Scanning the barcode will reduce the item count by 1.",
+                cancelBtn: "Cancel Removal",
+                rejectedMsg: "Your payment slip was rejected by Admin. Please check again.",
+                shoppingComplete: "Shopping Complete!",
+                receiptTitle: "Purchase Receipt",
+                thanksText: "Thanks for choosing Shop & Go.",
+                haveNiceDay: "Have a nice day 😊"
+            }
+        };
+
+        let currentLang = localStorage.getItem('trolley_lang') || 'my';
+        let currentTheme = localStorage.getItem('shopgo_admin_mode') || localStorage.getItem('trolley_theme') || 'light';
+        let lastCartData = null;
+        let savedReceiptData = null;
+        let isWaitingForScanRemove = false;
+        let scanRemoveModalObj = null;
+
+        let html5QrCode = null;
+        let isCamRunning = false;
+        let lastSentCode = "";
+        let lastSentTime = 0;
+
+        function updateLanguageUI() {
+            localStorage.setItem('trolley_lang', currentLang);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+            document.getElementById('searchInput').placeholder = translations[currentLang].searchPlaceholder;
+            document.getElementById('langBtnText').innerText = translations[currentLang].langBtnText;
+            if (lastCartData) renderCart(lastCartData);
+            searchItem();
+        }
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'my') ? 'en' : 'my';
+            updateLanguageUI();
+        }
+
+        function applyTheme() {
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeBtnText');
+            const isDark = currentTheme === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            if (label) label.innerText = isDark ? 'Light' : 'Dark';
+            localStorage.setItem('trolley_theme', currentTheme);
+            localStorage.setItem('shopgo_admin_mode', currentTheme);
+        }
+
+        function toggleTheme() {
+            currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+            applyTheme();
+        }
+
+        function sendScannedBarcode(decodedText) {
+            const code = (decodedText || "").trim();
+            const now = Date.now();
+            if (!code) return;
+            if (code === lastSentCode && (now - lastSentTime) < 1600) return;
+
+            lastSentCode = code;
+            lastSentTime = now;
+
+            const statusEl = document.getElementById('camStatusText');
+            if (statusEl) statusEl.innerText = `Barcode: ${code} ဖတ်မိပါပြီ...`;
+
+            fetch('/scan_barcode', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ barcode: code })
+            })
             .then(res => res.json())
             .then(data => {
-                if (data.status === 'APPROVED') {
-                    localStorage.removeItem('pending_payment_id');
-                    showThankYouModal();
-                } else if (data.status === 'REJECTED') {
-                    localStorage.removeItem('pending_payment_id');
-                    showAlert(translations[currentLang].rejectedMsg);
+                if (data.cart) {
+                    lastCartData = data.cart;
+                    if (data.cart.items && data.cart.items.length > 0) {
+                        savedReceiptData = JSON.parse(JSON.stringify(data.cart));
+                    }
+                    renderCart(data.cart);
+                }
+                fetchCartData();
+                if (statusEl && data.result) {
+                    if (data.result.status === 'added') {
+                        statusEl.innerText = `ထည့်ပြီးပါပြီ: ${data.result.product_name} (${code})`;
+                    } else if (data.result.status === 'removed') {
+                        statusEl.innerText = `လျော့ပြီးပါပြီ: ${data.result.product_name} (${code})`;
+                    } else if (data.result.status === 'not_found') {
+                        statusEl.innerText = `Barcode မရှိသေးပါ: ${code}`;
+                    } else if (data.result.status === 'out_of_stock') {
+                        statusEl.innerText = `လက်ကျန် ကုန်နေပါသည်: ${code}`;
+                    }
                 }
             })
-            .catch(err => console.error("Payment status check error:", err));
-    }
+            .catch(err => console.error('Barcode send error:', err));
+        }
 
-    function showThankYouModal() {
-        const receiptListDiv = document.getElementById('receipt-items-list');
-        const receiptTotalDiv = document.getElementById('receipt-total-amount');
-        const lang = translations[currentLang];
+        async function startBrowserScanner() {
+            const statusEl = document.getElementById('camStatusText');
+            const labelEl = document.getElementById('toggleCamLabel');
+            const stateEl = document.getElementById('kpi-cam-state');
+            if (isCamRunning) return;
 
-        const targetCart = (lastCartData && lastCartData.items && lastCartData.items.length > 0)
-            ? lastCartData
-            : savedReceiptData;
+            if (typeof Html5Qrcode === 'undefined') {
+                if (statusEl) statusEl.innerText = "Scanner library load မရသေးပါ — Internet connection စစ်ဆေးပါ။";
+                return;
+            }
 
-        if (targetCart && targetCart.items && targetCart.items.length > 0) {
+            try {
+                if (!html5QrCode) {
+                    html5QrCode = new Html5Qrcode("qr-reader");
+                }
+                if (statusEl) statusEl.innerText = "Camera ဖွင့်နေပါသည်...";
+                await html5QrCode.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 250, height: 120 } },
+                    (decodedText) => sendScannedBarcode(decodedText),
+                    () => {}
+                );
+                isCamRunning = true;
+                if (statusEl) statusEl.innerText = "Barcode ကို Camera ရှေ့တွင် ပြပါ";
+                if (labelEl) labelEl.innerText = "Stop";
+                if (stateEl) stateEl.innerText = "Active";
+            } catch (err) {
+                console.error("Camera start error:", err);
+                if (statusEl) statusEl.innerText = "Camera ဖွင့်မရပါ — Browser Camera Permission ကို Allow ပေးပါ။";
+            }
+        }
+
+        async function stopBrowserScanner() {
+            const statusEl = document.getElementById('camStatusText');
+            const labelEl = document.getElementById('toggleCamLabel');
+            const stateEl = document.getElementById('kpi-cam-state');
+            if (!html5QrCode || !isCamRunning) return;
+
+            try {
+                await html5QrCode.stop();
+                await html5QrCode.clear();
+            } catch (err) {}
+            isCamRunning = false;
+            if (statusEl) statusEl.innerText = "Camera ပိတ်ထားပါသည်";
+            if (labelEl) labelEl.innerText = "Camera";
+            if (stateEl) stateEl.innerText = "Ready";
+        }
+
+        function searchItem() {
+            const query = document.getElementById('searchInput').value.trim();
+            const resultsDiv = document.getElementById('searchResults');
+            const lang = translations[currentLang];
+
+            if (query.length === 0) {
+                resultsDiv.innerHTML = '';
+                return;
+            }
+
+            fetch(`/search_product?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (!Array.isArray(data) || data.length === 0) {
+                        resultsDiv.innerHTML = `<small class="dim-text d-block py-2 text-center">${lang.noResults}</small>`;
+                        return;
+                    }
+
+                    resultsDiv.innerHTML = data.map(item => {
+                        const displayName = translateProductName(item, currentLang);
+                        const displayLocation = (currentLang === 'my' && item.location_mm) ? item.location_mm : item.location;
+                        const rawPrice = Number(item.price || 0).toLocaleString();
+                        const displayPrice = (currentLang === 'my') ? (item.price_mm ? item.price_mm : toMyanmarDigits(rawPrice)) : rawPrice;
+
+                        return `
+                            <div class="search-result-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold">${displayName}</div>
+                                    <small class="sky-text"><i class="fas fa-map-marker-alt me-1"></i>${displayLocation}</small>
+                                </div>
+                                <div class="fw-bold small sky-text">${displayPrice} ${lang.currency}</div>
+                            </div>`;
+                    }).join('');
+                })
+                .catch(err => console.error("Search error:", err));
+        }
+
+        function startScanToRemove(rawName, displayName) {
+            isWaitingForScanRemove = true;
+            document.getElementById('targetRemoveItemName').innerText = `"${displayName}"`;
+            document.getElementById('cameraBox').classList.add('pulse-border');
+
+            fetch('/set_scan_mode', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: 'remove', target: rawName })
+            }).catch(err => console.error("Error setting remove mode:", err));
+
+            if (!isCamRunning) {
+                startBrowserScanner();
+            }
+
+            const modalEl = document.getElementById('scanToRemoveModal');
+            scanRemoveModalObj = new bootstrap.Modal(modalEl);
+            scanRemoveModalObj.show();
+        }
+
+        function cancelScanToRemove() {
+            isWaitingForScanRemove = false;
+            document.getElementById('cameraBox').classList.remove('pulse-border');
+
+            fetch('/set_scan_mode', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: 'add', target: '' })
+            }).catch(err => console.error("Error resetting scan mode:", err));
+
+            if (scanRemoveModalObj) {
+                scanRemoveModalObj.hide();
+            }
+        }
+
+        function fetchCartData() {
+            fetch('/cart_data')
+                .then(res => res.json())
+                .then(data => {
+                    if (isWaitingForScanRemove && lastCartData && JSON.stringify(lastCartData.items) !== JSON.stringify(data.items)) {
+                        isWaitingForScanRemove = false;
+                        document.getElementById('cameraBox').classList.remove('pulse-border');
+                        if (scanRemoveModalObj) scanRemoveModalObj.hide();
+                    }
+
+                    if (data && data.items && data.items.length > 0) {
+                        savedReceiptData = JSON.parse(JSON.stringify(data));
+                    }
+
+                    lastCartData = data;
+                    renderCart(data);
+                })
+                .catch(err => console.error("Error fetching cart:", err));
+        }
+
+        function renderCart(data) {
+            const cartContainer = document.getElementById('cart-items');
+            const totalElement = document.getElementById('total-amount');
+            const kpiTotalEl = document.getElementById('kpi-total-amount');
+            const kpiCountEl = document.getElementById('kpi-item-count');
+            const badgeElement = document.getElementById('item-count-badge');
+            const lang = translations[currentLang];
+
+            const totalItemsCount = data.items ? data.items.length : 0;
+            const badgeCountStr = (currentLang === 'my') ? toMyanmarDigits(totalItemsCount) : totalItemsCount;
+            badgeElement.innerText = badgeCountStr + ' ' + lang.unit;
+            if (kpiCountEl) kpiCountEl.innerText = badgeCountStr + ' ' + lang.unit;
+
+            const rawTotalFormatted = Number(data.total || 0).toLocaleString();
+            const displayTotal = (currentLang === 'my')
+                ? (data.total_mm ? data.total_mm : toMyanmarDigits(rawTotalFormatted))
+                : rawTotalFormatted;
+            totalElement.innerText = displayTotal + ' ' + lang.currency;
+            if (kpiTotalEl) kpiTotalEl.innerText = displayTotal + ' ' + lang.currency;
+
+            if (!data.items || data.items.length === 0) {
+                cartContainer.innerHTML = `
+                    <div class="text-center dim-text py-4">
+                        <i class="fas fa-barcode fa-2x mb-2 d-block"></i>
+                        <small>${lang.emptyCart}</small>
+                    </div>`;
+                return;
+            }
+
             const grouped = {};
-            targetCart.items.forEach(item => {
+            data.items.forEach(item => {
+                const rawName = item.name || item.name_mm || 'Item';
                 const key = item.barcode || item.id || translateProductName(item, 'en');
                 if (!grouped[key]) {
-                    grouped[key] = { rawItem: item, count: 0, totalPrice: 0 };
+                    grouped[key] = {
+                        rawItem: item,
+                        rawName: rawName,
+                        count: 0,
+                        unitPrice: Number(item.price || 0),
+                        totalPrice: 0
+                    };
                 }
                 grouped[key].count += 1;
                 grouped[key].totalPrice += Number(item.price || 0);
             });
 
-            receiptListDiv.innerHTML = Object.values(grouped).map(info => {
-                const displayName = translateProductName(info.rawItem, currentLang);
+            cartContainer.innerHTML = Object.values(grouped).map(info => {
+                let unitPriceStr = info.unitPrice.toLocaleString();
                 let totalPriceStr = info.totalPrice.toLocaleString();
                 let countStr = info.count;
+                const displayName = translateProductName(info.rawItem, currentLang);
+
                 if (currentLang === 'my') {
+                    unitPriceStr = toMyanmarDigits(unitPriceStr);
                     totalPriceStr = toMyanmarDigits(totalPriceStr);
                     countStr = toMyanmarDigits(countStr);
                 }
+
                 return `
-                <div class="d-flex justify-content-between align-items-center py-1" style="border-bottom: 1px solid var(--border-line);">
+                <div class="item-card">
                     <div>
-                        <span class="fw-bold">${displayName}</span>
-                        <small class="dim-text d-block">x${countStr}</small>
+                        <div class="item-name">${displayName}</div>
+                        <div class="item-subtext">${unitPriceStr} ${lang.currency} × ${countStr}</div>
+                        <div class="item-price-total">${totalPriceStr} ${lang.currency}</div>
                     </div>
-                    <div class="fw-semibold font-monospace" style="color: var(--sky);">${totalPriceStr} ${lang.currency}</div>
+                    <div>
+                        <button type="button" class="btn-del js-remove-item" data-raw-name="${encodeURIComponent(info.rawName)}" data-display-name="${encodeURIComponent(displayName)}">
+                            <i class="fas fa-trash-alt me-1"></i> ${lang.deleteBtn}
+                        </button>
+                    </div>
                 </div>`;
             }).join('');
-
-            const rawTotalFormatted = Number(targetCart.total || 0).toLocaleString();
-            const displayTotal = (currentLang === 'my')
-                ? (targetCart.total_mm ? targetCart.total_mm : toMyanmarDigits(rawTotalFormatted))
-                : rawTotalFormatted;
-            receiptTotalDiv.innerText = displayTotal + ' ' + lang.currency;
-        } else {
-            receiptListDiv.innerHTML = `<small class="dim-text d-block text-center py-2">${lang.emptyCart}</small>`;
-            receiptTotalDiv.innerText = `၀ ${lang.currency}`;
         }
 
-        const modalEl = document.getElementById('thankYouModal');
-        const modal = new bootstrap.Modal(modalEl);
-        modal.show();
-    }
-
-    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
-    document.getElementById('langBtn').addEventListener('click', toggleLanguage);
-    document.getElementById('searchInput').addEventListener('keyup', searchItem);
-    document.getElementById('searchBtn').addEventListener('click', searchItem);
-    document.getElementById('cancelRemoveBtn').addEventListener('click', cancelScanToRemove);
-    document.getElementById('closeReceiptBtn').addEventListener('click', function() { location.reload(); });
-
-    document.addEventListener('click', function(e) {
-        const delBtn = e.target.closest('.js-remove-item');
-        if (delBtn) {
-            const rawName = decodeURIComponent(delBtn.getAttribute('data-raw-name'));
-            const displayName = decodeURIComponent(delBtn.getAttribute('data-display-name'));
-            startScanToRemove(rawName, displayName);
+        function showAlert(message) {
+            document.getElementById('customAlertMessage').innerText = message;
+            const alertModal = new bootstrap.Modal(document.getElementById('customAlertModal'));
+            alertModal.show();
         }
-    });
 
-    applyTheme();
-    updateLanguageUI();
-    setInterval(fetchCartData, 1500);
-    setInterval(checkPendingPaymentStatus, 2000);
-    fetchCartData();
-</script>
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('slipInput');
+            if (fileInput.files.length === 0) return;
+
+            const formData = new FormData();
+            formData.append('slip', fileInput.files[0]);
+
+            fetch('/submit_payment', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(res => {
+                if (res.status === 'success') {
+                    if (res.payment_id) {
+                        localStorage.setItem('pending_payment_id', res.payment_id);
+                    }
+                    document.getElementById('paymentForm').reset();
+                    const payModalEl = document.getElementById('paymentModal');
+                    const payModal = bootstrap.Modal.getInstance(payModalEl);
+                    if (payModal) payModal.hide();
+                    showAlert(res.message);
+                } else {
+                    showAlert(res.message);
+                }
+            })
+            .catch(err => {
+                console.error("Payment submit error:", err);
+                showAlert("Failed to submit payment. Please try again.");
+            });
+        });
+
+        function checkPendingPaymentStatus() {
+            const pendingId = localStorage.getItem('pending_payment_id');
+            if (!pendingId) return;
+
+            fetch(`/check_payment_status/${pendingId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'APPROVED') {
+                        localStorage.removeItem('pending_payment_id');
+                        showThankYouModal();
+                    } else if (data.status === 'REJECTED') {
+                        localStorage.removeItem('pending_payment_id');
+                        showAlert(translations[currentLang].rejectedMsg);
+                    }
+                })
+                .catch(err => console.error("Payment status check error:", err));
+        }
+
+        function showThankYouModal() {
+            const receiptListDiv = document.getElementById('receipt-items-list');
+            const receiptTotalDiv = document.getElementById('receipt-total-amount');
+            const lang = translations[currentLang];
+
+            const targetCart = (lastCartData && lastCartData.items && lastCartData.items.length > 0)
+                ? lastCartData
+                : savedReceiptData;
+
+            if (targetCart && targetCart.items && targetCart.items.length > 0) {
+                const grouped = {};
+                targetCart.items.forEach(item => {
+                    const key = item.barcode || item.id || translateProductName(item, 'en');
+                    if (!grouped[key]) {
+                        grouped[key] = { rawItem: item, count: 0, totalPrice: 0 };
+                    }
+                    grouped[key].count += 1;
+                    grouped[key].totalPrice += Number(item.price || 0);
+                });
+
+                receiptListDiv.innerHTML = Object.values(grouped).map(info => {
+                    const displayName = translateProductName(info.rawItem, currentLang);
+                    let totalPriceStr = info.totalPrice.toLocaleString();
+                    let countStr = info.count;
+                    if (currentLang === 'my') {
+                        totalPriceStr = toMyanmarDigits(totalPriceStr);
+                        countStr = toMyanmarDigits(countStr);
+                    }
+                    return `
+                    <div class="d-flex justify-content-between align-items-center py-1" style="border-bottom: 1px solid var(--border-line);">
+                        <div>
+                            <span class="fw-bold">${displayName}</span>
+                            <small class="dim-text d-block">x${countStr}</small>
+                        </div>
+                        <div class="fw-semibold font-monospace sky-text">${totalPriceStr} ${lang.currency}</div>
+                    </div>`;
+                }).join('');
+
+                const rawTotalFormatted = Number(targetCart.total || 0).toLocaleString();
+                const displayTotal = (currentLang === 'my')
+                    ? (targetCart.total_mm ? targetCart.total_mm : toMyanmarDigits(rawTotalFormatted))
+                    : rawTotalFormatted;
+                receiptTotalDiv.innerText = displayTotal + ' ' + lang.currency;
+            } else {
+                receiptListDiv.innerHTML = `<small class="dim-text d-block text-center py-2">${lang.emptyCart}</small>`;
+                receiptTotalDiv.innerText = `၀ ${lang.currency}`;
+            }
+
+            const modalEl = document.getElementById('thankYouModal');
+            const modal = new bootstrap.Modal(modalEl);
+            modal.show();
+        }
+
+        document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+        document.getElementById('langBtn').addEventListener('click', toggleLanguage);
+        document.getElementById('searchInput').addEventListener('keyup', searchItem);
+        document.getElementById('searchBtn').addEventListener('click', searchItem);
+        document.getElementById('cancelRemoveBtn').addEventListener('click', cancelScanToRemove);
+        document.getElementById('closeReceiptBtn').addEventListener('click', function() { location.reload(); });
+        document.getElementById('toggleCamBtn').addEventListener('click', function() {
+            if (isCamRunning) stopBrowserScanner();
+            else startBrowserScanner();
+        });
+
+        document.addEventListener('click', function(e) {
+            const delBtn = e.target.closest('.js-remove-item');
+            if (delBtn) {
+                const rawName = decodeURIComponent(delBtn.getAttribute('data-raw-name'));
+                const displayName = decodeURIComponent(delBtn.getAttribute('data-display-name'));
+                startScanToRemove(rawName, displayName);
+            }
+        });
+
+        applyTheme();
+        updateLanguageUI();
+        setInterval(fetchCartData, 1500);
+        setInterval(checkPendingPaymentStatus, 2000);
+        fetchCartData();
+    </script>
 </body>
 </html>

@@ -214,11 +214,11 @@ def process_scanned_barcode(barcode_value, source_ip="127.0.0.1"):
 
     code = str(barcode_value).strip()
     if not code:
-        return
+        return {"status": "error", "message": "Empty barcode"}
 
     now = datetime.now().timestamp()
     if last_scan_tracker["barcode"] == code and (now - last_scan_tracker["timestamp"]) < 1.5:
-        return
+        return {"status": "ignored", "message": "Duplicate scan ignored"}
 
     last_scan_tracker["barcode"] = code
     last_scan_tracker["timestamp"] = now
@@ -230,7 +230,7 @@ def process_scanned_barcode(barcode_value, source_ip="127.0.0.1"):
 
         if not product:
             log_event("UNKNOWN_BARCODE", f"Scanned unregistered barcode: {code}", source_ip)
-            return
+            return {"status": "not_found", "message": f"Unknown barcode: {code}"}
 
         price_val = float(product["price"] or 0)
         current_mode = scan_mode.get("mode", "add")
@@ -258,13 +258,15 @@ def process_scanned_barcode(barcode_value, source_ip="127.0.0.1"):
                     f"Removed {removed_item.get('name')} ({code}) via barcode scan",
                     source_ip,
                 )
+                scan_mode = {"mode": "add", "target": ""}
+                return {"status": "removed", "product_name": removed_item.get("name")}
 
             scan_mode = {"mode": "add", "target": ""}
-            return
+            return {"status": "not_in_cart", "message": "Item not found in cart"}
 
         if product["stock"] <= 0:
             log_event("OUT_OF_STOCK", f"Attempted to scan out-of-stock item: {product['name']} ({code})", source_ip)
-            return
+            return {"status": "out_of_stock", "message": f"{product['name']} is out of stock"}
 
         live_cart.append(
             {
@@ -282,6 +284,7 @@ def process_scanned_barcode(barcode_value, source_ip="127.0.0.1"):
         conn.execute("UPDATE products SET stock = stock - 1 WHERE barcode = ?", (code,))
         conn.commit()
         log_event("SCAN_ADD", f"Added {product['name']} ({code}) - {price_val:,.0f} MMK", source_ip)
+        return {"status": "added", "product_name": product["name"]}
     finally:
         if conn:
             conn.close()
@@ -355,6 +358,26 @@ def set_scan_mode():
 
     scan_mode = {"mode": mode, "target": target if mode == "remove" else ""}
     return jsonify({"status": "success", "scan_mode": scan_mode})
+
+
+@app.route("/scan_barcode", methods=["POST"])
+def scan_barcode_api():
+    data = request.get_json(silent=True) or {}
+    barcode_val = (data.get("barcode") or "").strip()
+    if not barcode_val:
+        return jsonify({"status": "error", "message": "Barcode is required"}), 400
+
+    client_ip = request.remote_addr or "127.0.0.1"
+    result = process_scanned_barcode(barcode_val, client_ip)
+    return jsonify(
+        {
+            "status": "success",
+            "barcode": barcode_val,
+            "result": result,
+            "scan_mode": scan_mode,
+            "cart": get_cart_payload(),
+        }
+    )
 
 
 @app.route("/submit_payment", methods=["POST"])
@@ -453,7 +476,7 @@ def _blank_jpeg_bytes(text="Camera Not Available"):
 
 def generate_camera_frames(client_ip="127.0.0.1"):
     if not CV2_AVAILABLE:
-        fallback = _blank_jpeg_bytes("Cloud Mode - No Webcam")
+        fallback = _blank_jpeg_bytes("Cloud Mode - Browser Cam")
         try:
             while True:
                 yield (
@@ -875,3 +898,4 @@ if __name__ == "__main__":
     print(f"Shop&Go Server running at http://127.0.0.1:{port}")
     print(f"Admin Dashboard: http://127.0.0.1:{port}/admin/login  (admin / admin123)")
     app.run(host="0.0.0.0", port=port, debug=False)
+```[cite: 4]
