@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop & Go - Admin Workspace</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* ==================== LIGHT MODE (Cool Slate / Charcoal) ==================== */
+        :root {
+            --bg-app: #f4f7fb;
+            --bg-panel: #ffffff;
+            --bg-soft: #eef2f7;
+            --border-line: #dde4ee;
+            --text-main: #334155;
+            --text-sub: #475569;
+            --text-dim: #64748b;
+            --sky: #38BDF8;
+            --sky-dark: #0284c7;
+            --sky-tint: rgba(56, 189, 248, 0.15);
+            --input-bg: #ffffff;
+            --row-hover: #f8fafc;
+            --shadow-soft: 0 6px 24px rgba(51, 65, 85, 0.06);
+        }
+
+        /* ==================== DARK MODE (Monochromatic Minimalism) ==================== */
+        body.dark-mode {
+            --bg-app: #121212;
+            --bg-panel: #444444;
+            --bg-soft: #2c2c2c;
+            --border-line: #888888;
+            --text-main: #E0E0E0;
+            --text-sub: #B0B0B0;
+            --text-dim: #888888;
+            --sky: #38BDF8;
+            --sky-dark: #7dd3fc;
+            --sky-tint: rgba(56, 189, 248, 0.18);
+            --input-bg: #242424;
+            --row-hover: #363636;
+            --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .topbar {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border-line);
+            padding: 12px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background-color: var(--sky);
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-pills-custom {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-pill-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-sub);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill-btn:hover {
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+        }
+
+        .nav-pill-btn.active {
+            background-color: var(--sky);
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .btn-sky {
+            background-color: var(--sky);
+            color: #0f172a;
+            border: none;
+            font-weight: 700;
+        }
+
+        .btn-sky:hover {
+            background-color: var(--sky-dark);
+            color: #ffffff;
+        }
+
+        .btn-ghost {
+            background-color: var(--bg-soft);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--sky);
+            color: var(--sky);
+        }
+
+        .panel-box {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+
+        .panel-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .kpi-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-box {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .kpi-title {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .kpi-num {
+            font-size: 1.55rem;
+            font-weight: 800;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+
+        .sky-text {
+            color: var(--sky);
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--sky-tint);
+            color: var(--sky);
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--sky);
+        }
+
+        .table-clean {
+            color: var(--text-main);
+            margin-bottom: 0;
+        }
+
+        .table-clean th {
+            background-color: var(--bg-soft);
+            color: var(--text-sub);
+            border-bottom: 1px solid var(--border-line);
+            font-size: 0.78rem;
+            padding: 11px 14px;
+        }
+
+        .table-clean td {
+            border-bottom: 1px solid var(--border-line);
+            color: var(--text-main);
+            padding: 11px 14px;
+            vertical-align: middle;
+        }
+
+        .table-clean tbody tr:hover {
+            background-color: var(--row-hover);
+        }
+
+        .input-clean {
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-line);
+        }
+
+        .input-clean:focus {
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            border-color: var(--sky);
+            box-shadow: 0 0 0 3px var(--sky-tint);
+        }
+
+        .slip-thumb {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-line);
+            cursor: pointer;
+        }
+
+        .img-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 18, 18, 0.88);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 12px;
+            border: 2px solid var(--sky);
+        }
+
+        .dim-text {
+            color: var(--text-dim) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="brand-pill">
+                    <span class="brand-icon"><i class="fas fa-cart-shopping"></i></span>
+                    <span>Shop & Go</span>
+                </div>
+                <span class="live-badge">
+                    <span class="live-dot"></span>
+                    <span>Barcode Live</span>
+                </span>
+            </div>
+
+            <nav class="nav-pills-custom">
+                <button id="tab-btn-overview" class="nav-pill-btn active" data-tab="overview">
+                    <i class="fas fa-wave-square me-1"></i> Live Scan & Cart
+                    <span id="nav-cart-count" class="badge rounded-pill bg-dark text-white ms-1">0</span>
+                </button>
+                <button id="tab-btn-payments" class="nav-pill-btn" data-tab="payments">
+                    <i class="fas fa-receipt me-1"></i> Slips
+                    <span id="nav-pending-count" class="badge rounded-pill bg-danger ms-1 {% if (pending_count | default(0)) == 0 %}d-none{% endif %}">{{ pending_count | default(0) }}</span>
+                </button>
+                <button id="tab-btn-store" class="nav-pill-btn" data-tab="store">
+                    <i class="fas fa-boxes-stacked me-1"></i> Store & Stock
+                </button>
+                <button id="tab-btn-logs" class="nav-pill-btn" data-tab="logs">
+                    <i class="fas fa-clock-rotate-left me-1"></i> Audit Logs
+                </button>
+            </nav>
+
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" id="btn-open-qr" class="btn-ghost">
+                    <i class="fas fa-qrcode me-1"></i> Customer QR
+                </button>
+                <button type="button" id="btn-shift-close" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
+                    <i class="fas fa-lock me-1"></i> Close Shift
+                </button>
+                <button type="button" id="btn-theme-switch" class="btn-ghost">
+                    <i id="theme-icon" class="fas fa-moon me-1"></i>
+                    <span id="theme-label">Dark</span>
+                </button>
+                <a href="/admin/logout" class="btn-ghost text-decoration-none">
+                    <i class="fas fa-right-from-bracket"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-4 py-4">
+
+        <section class="kpi-strip">
+            <div class="kpi-box">
+                <div class="kpi-title">Today's Approved Revenue</div>
+                <div class="kpi-num" id="kpi-revenue">{{ "{:,.0f}".format(total_revenue | default(0)) }} MMK</div>
+                <small class="sky-text fw-semibold">ယနေ့ အတည်ပြု ရောင်းရငွေ</small>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">Pending Slips</div>
+                <div class="kpi-num" id="kpi-pending">{{ pending_count | default(0) }}</div>
+                <small class="dim-text">စစ်ဆေးရန် စောင့်ဆိုင်းဆဲ</small>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">Completed Orders</div>
+                <div class="kpi-num" id="kpi-orders">{{ total_orders | default(0) }}</div>
+                <small class="sky-text fw-semibold">ပြီးစီးခဲ့သော မှာယူမှုများ</small>
+            </div>
+            <div class="kpi-box">
+                <div class="kpi-title">Current Trolley Total</div>
+                <div class="kpi-num sky-text" id="kpi-cart-total">0 MMK</div>
+                <small class="dim-text" id="kpi-cart-items">0 items in cart</small>
+            </div>
+        </section>
+
+        <!-- VIEW 1: LIVE SCANNER & TROLLEY CART -->
+        <section id="view-overview" style="display: block;">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="panel-box">
+                        <div class="panel-head">
+                            <span><i class="fas fa-barcode sky-text me-2"></i>Live Barcode Scanned Items</span>
+                            <span id="scan-mode-pill" class="live-badge">MODE: ADD</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-clean">
+                                <thead>
+                                    <tr>
+                                        <th>Barcode</th>
+                                        <th>Product (EN / MM)</th>
+                                        <th>Unit Price</th>
+                                        <th>Qty</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="live-scan-body">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4 dim-text">
+                                            Waiting for barcode scan from camera...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="panel-box">
+                        <div class="panel-head">
+                            <span><i class="fas fa-bolt sky-text me-2"></i>Recent Scan Events</span>
+                        </div>
+                        <div class="p-3" id="recent-events-box" style="max-height: 390px; overflow-y: auto;">
+                            {% for log in (logs | default([]))[:10] %}
+                            <div class="py-2 border-bottom" style="border-color: var(--border-line) !important;">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-secondary">{{ log.event_type }}</span>
+                                    <small class="dim-text">{{ log.timestamp }}</small>
+                                </div>
+                                <div class="small mt-1">{{ log.details }}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: PAYMENT SLIPS -->
+        <section id="view-payments" style="display: none;">
+            <div class="panel-box">
+                <div class="panel-head">
+                    <span><i class="fas fa-receipt sky-text me-2"></i>Customer Payment Slips</span>
+                    <small class="dim-text">Updates every 2s</small>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-clean">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Time</th>
+                                <th>Slip</th>
+                                <th>Items / IP</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="slips-table-body">
+                            {% for p in (payments | default([])) %}
+                            <tr>
+                                <td class="fw-bold">#{{ p.id }}</td>
+                                <td class="small dim-text">{{ p.timestamp }}</td>
+                                <td>
+                                    <img src="/static/uploads/{{ p.slip_filename }}" class="slip-thumb js-slip-zoom" data-img="/static/uploads/{{ p.slip_filename }}" alt="Slip">
+                                </td>
+                                <td class="small font-monospace dim-text">{{ p.client_ip }}</td>
+                                <td class="fw-bold sky-text">{{ "{:,.0f}".format(p.total_amount | default(0)) }} MMK</td>
+                                <td>
+                                    {% if p.status == 'PENDING' %}
+                                        <span class="badge bg-warning text-dark">PENDING</span>
+                                    {% elif p.status == 'APPROVED' %}
+                                        <span class="badge bg-success">APPROVED</span>
+                                    {% elif p.status == 'COMPLETED' %}
+                                        <span class="badge bg-secondary">COMPLETED</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">REJECTED</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    {% if p.status == 'PENDING' %}
+                                        <button class="btn btn-sm btn-sky me-1 js-pay-action" data-id="{{ p.id }}" data-act="approve">Approve</button>
+                                        <button class="btn btn-sm btn-outline-danger js-pay-action" data-id="{{ p.id }}" data-act="reject">Reject</button>
+                                    {% else %}
+                                        <span class="small dim-text">Processed</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="7" class="text-center py-4 dim-text">No payment slips yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: STORE & STOCK -->
+        <section id="view-store" style="display: none;">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="panel-box">
+                        <div class="panel-head">
+                            <span><i class="fas fa-plus sky-text me-2"></i>Add / Update Product</span>
+                        </div>
+                        <form action="/admin/add_product" method="POST" class="p-3">
+                            <div class="mb-2">
+                                <label class="form-label small dim-text">Barcode</label>
+                                <input type="text" name="barcode" class="form-control input-clean" placeholder="2324250000021" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small dim-text">Name (English)</label>
+                                <input type="text" name="name" class="form-control input-clean" placeholder="Item Name" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small dim-text">Name (Myanmar)</label>
+                                <input type="text" name="mm_name" class="form-control input-clean" placeholder="ပစ္စည်းအမည်" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small dim-text">Price (MMK)</label>
+                                <input type="number" step="0.01" name="price" class="form-control input-clean" placeholder="2500" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small dim-text">Location (English)</label>
+                                <input type="text" name="line" class="form-control input-clean" placeholder="Line 2 - Snack Zone" required>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label small dim-text">Location (Myanmar)</label>
+                                <input type="text" name="mm_line" class="form-control input-clean" placeholder="လိုင်းနံပါတ် - မုန့်တန်း" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small dim-text">Initial Stock</label>
+                                <input type="number" name="stock" class="form-control input-clean" value="20" min="0" required>
+                            </div>
+                            <button type="submit" class="btn btn-sky w-100 py-2">Save Product</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="panel-box">
+                        <div class="panel-head">
+                            <span><i class="fas fa-boxes-stacked sky-text me-2"></i>Products & Stock Levels</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-clean">
+                                <thead>
+                                    <tr>
+                                        <th>Barcode</th>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Zone</th>
+                                        <th>Stock</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in (items | default([])) %}
+                                    <tr>
+                                        <td class="small font-monospace fw-bold">{{ item.barcode }}</td>
+                                        <td>
+                                            <div class="fw-semibold">{{ item.name }}</div>
+                                            <div class="small dim-text">{{ item.name_mm }}</div>
+                                        </td>
+                                        <td class="fw-bold sky-text">{{ "{:,.0f}".format(item.price | default(0)) }} MMK</td>
+                                        <td>
+                                            <div class="small">{{ item.location }}</div>
+                                            <div class="small dim-text">{{ item.location_mm }}</div>
+                                        </td>
+                                        <td>
+                                            <input type="number" id="stk-{{ item.barcode }}"
+                                                   class="form-control form-control-sm input-clean js-stk-edit"
+                                                   data-barcode="{{ item.barcode }}"
+                                                   value="{{ item.stock if (item.stock is defined and item.stock is not none) else 10 }}"
+                                                   style="width: 78px;">
+                                        </td>
+                                        <td class="text-center">
+                                            <button type="button"
+                                                    class="btn btn-sm btn-outline-danger js-del-product"
+                                                    data-barcode="{{ item.barcode }}"
+                                                    data-name="{{ item.name }}"
+                                                    title="Delete from database">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr><td colspan="6" class="text-center py-4 dim-text">No products found.</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: AUDIT LOGS -->
+        <section id="view-logs" style="display: none;">
+            <div class="panel-box">
+                <div class="panel-head">
+                    <span><i class="fas fa-clock-rotate-left sky-text me-2"></i>System Audit Logs</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-clean table-sm">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Event</th>
+                                <th>Details</th>
+                                <th>IP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audit-rows">
+                            {% for log in (logs | default([])) %}
+                            <tr>
+                                <td class="small dim-text">{{ log.timestamp }}</td>
+                                <td><span class="badge bg-secondary">{{ log.event_type }}</span></td>
+                                <td class="small">{{ log.details }}</td>
+                                <td class="small font-monospace">{{ log.ip_address }}</td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="4" class="text-center py-4 dim-text">No logs yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CUSTOMER QR MODAL -->
+    <div class="modal fade" id="customerQrModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-line); border-radius: 16px;">
+                <div class="modal-header" style="border-color: var(--border-line);">
+                    <h5 class="modal-title fw-bold">
+                        <i class="fas fa-qrcode sky-text me-2"></i>Customer Cart QR Code
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <p class="small dim-text mb-3">
+                        Phone/Tablet မှ ဖတ်မည်ဆိုပါက <code>127.0.0.1</code> အစား Laptop ရဲ့ LAN IP (ဥပမာ <code>172.16.1.136</code>) ကို URL ထဲ ပြောင်းထည့်ပါ။
+                    </p>
+                    <div class="d-flex justify-content-center mb-3">
+                        <div id="qr-canvas-box" class="p-3 bg-white rounded-3 d-inline-block"></div>
+                    </div>
+                    <div class="input-group mb-3">
+                        <input type="text" id="customer-url-input" class="form-control input-clean font-monospace small">
+                        <button type="button" id="btn-copy-url" class="btn btn-sky">Copy</button>
+                    </div>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a id="btn-download-qr" download="ShopAndGo-Customer-QR.png" class="btn btn-outline-info btn-sm rounded-pill px-3">
+                            <i class="fas fa-download me-1"></i> Download QR
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slipLightbox" class="img-lightbox">
+        <img id="slipLightboxImg" src="" alt="Slip Preview">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        let uiMode = localStorage.getItem('shopgo_admin_mode') || 'light';
+
+        function applyUiMode() {
+            const isDark = uiMode === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            document.getElementById('theme-icon').className = isDark ? 'fas fa-sun me-1' : 'fas fa-moon me-1';
+            document.getElementById('theme-label').innerText = isDark ? 'Light' : 'Dark';
+            localStorage.setItem('shopgo_admin_mode', uiMode);
+        }
+
+        function switchView(viewName) {
+            const views = ['overview', 'payments', 'store', 'logs'];
+            views.forEach(v => {
+                document.getElementById(`view-${v}`).style.display = (v === viewName) ? 'block' : 'none';
+                document.getElementById(`tab-btn-${v}`).classList.toggle('active', v === viewName);
+            });
+        }
+
+        function openSlip(src) {
+            document.getElementById('slipLightboxImg').src = src;
+            document.getElementById('slipLightbox').style.display = 'flex';
+        }
+
+        function closeSlip() {
+            document.getElementById('slipLightbox').style.display = 'none';
+        }
+
+        function syncLiveState() {
+            fetch('/admin/live_data')
+                .then(res => {
+                    if (!res.ok) throw new Error('Session expired');
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.status !== 'success') return;
+
+                    const cart = data.live_cart || [];
+                    const pending = data.pending_count || 0;
+
+                    document.getElementById('kpi-revenue').innerText = Number(data.total_revenue || 0).toLocaleString() + ' MMK';
+                    document.getElementById('kpi-pending').innerText = pending;
+                    document.getElementById('kpi-orders').innerText = data.total_orders || 0;
+                    document.getElementById('kpi-cart-total').innerText = Number(data.live_cart_total || 0).toLocaleString() + ' MMK';
+                    document.getElementById('kpi-cart-items').innerText = `${cart.length} items in cart`;
+
+                    document.getElementById('nav-cart-count').innerText = cart.length;
+                    const pBadge = document.getElementById('nav-pending-count');
+                    pBadge.innerText = pending;
+                    pBadge.classList.toggle('d-none', pending === 0);
+
+                    const modeName = (data.scan_mode && data.scan_mode.mode) ? data.scan_mode.mode.toUpperCase() : 'ADD';
+                    document.getElementById('scan-mode-pill').innerText = `MODE: ${modeName}`;
+
+                    renderScannedRows(cart);
+                    renderLogsView(data.logs || []);
+                    renderSlipsView(data.payments || []);
+
+                    if (data.stocks) {
+                        Object.entries(data.stocks).forEach(([code, qty]) => {
+                            const el = document.getElementById(`stk-${code}`);
+                            if (el && document.activeElement !== el) el.value = qty;
+                        });
+                    }
+                })
+                .catch(err => console.error('Sync failed:', err));
+        }
+
+        function renderScannedRows(items) {
+            const tbody = document.getElementById('live-scan-body');
+            if (!items.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 dim-text">No items currently in trolley cart.</td></tr>`;
+                return;
+            }
+
+            const map = {};
+            items.forEach(it => {
+                const k = it.barcode || it.name;
+                if (!map[k]) {
+                    map[k] = {
+                        barcode: it.barcode || 'MANUAL',
+                        name: it.name,
+                        name_mm: it.name_mm || it.name,
+                        price: Number(it.price || 0),
+                        qty: 0,
+                        total: 0
+                    };
+                }
+                map[k].qty += 1;
+                map[k].total += Number(it.price || 0);
+            });
+
+            tbody.innerHTML = Object.values(map).map(r => `
+                <tr>
+                    <td class="small font-monospace fw-bold">${r.barcode}</td>
+                    <td>
+                        <div class="fw-semibold">${r.name}</div>
+                        <div class="small dim-text">${r.name_mm}</div>
+                    </td>
+                    <td>${r.price.toLocaleString()} MMK</td>
+                    <td><span class="badge bg-info text-dark">x${r.qty}</span></td>
+                    <td class="fw-bold sky-text">${r.total.toLocaleString()} MMK</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderLogsView(logs) {
+            const box = document.getElementById('recent-events-box');
+            const rows = document.getElementById('audit-rows');
+
+            box.innerHTML = logs.slice(0, 10).map(l => `
+                <div class="py-2 border-bottom" style="border-color: var(--border-line) !important;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary">${l.event_type}</span>
+                        <small class="dim-text">${l.timestamp}</small>
+                    </div>
+                    <div class="small mt-1">${l.details}</div>
+                </div>
+            `).join('') || '<div class="small dim-text">No recent events.</div>';
+
+            rows.innerHTML = logs.map(l => `
+                <tr>
+                    <td class="small dim-text">${l.timestamp}</td>
+                    <td><span class="badge bg-secondary">${l.event_type}</span></td>
+                    <td class="small">${l.details}</td>
+                    <td class="small font-monospace">${l.ip_address}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderSlipsView(payments) {
+            const tbody = document.getElementById('slips-table-body');
+            if (!payments.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 dim-text">No payment slips yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = payments.map(p => {
+                let badge = '<span class="badge bg-danger">REJECTED</span>';
+                if (p.status === 'PENDING') badge = '<span class="badge bg-warning text-dark">PENDING</span>';
+                else if (p.status === 'APPROVED') badge = '<span class="badge bg-success">APPROVED</span>';
+                else if (p.status === 'COMPLETED') badge = '<span class="badge bg-secondary">COMPLETED</span>';
+
+                let count = 0;
+                try { count = JSON.parse(p.items_summary || '[]').length; } catch (e) {}
+
+                const actions = p.status === 'PENDING'
+                    ? `<button class="btn btn-sm btn-sky me-1 js-pay-action" data-id="${p.id}" data-act="approve">Approve</button>
+                       <button class="btn btn-sm btn-outline-danger js-pay-action" data-id="${p.id}" data-act="reject">Reject</button>`
+                    : `<span class="small dim-text">Processed</span>`;
+
+                return `
+                    <tr>
+                        <td class="fw-bold">#${p.id}</td>
+                        <td class="small dim-text">${p.timestamp}</td>
+                        <td><img src="/static/uploads/${p.slip_filename}" class="slip-thumb js-slip-zoom" data-img="/static/uploads/${p.slip_filename}" alt="Slip"></td>
+                        <td class="small"><div>${count} items</div><span class="font-monospace dim-text">${p.client_ip}</span></td>
+                        <td class="fw-bold sky-text">${Number(p.total_amount || 0).toLocaleString()} MMK</td>
+                        <td>${badge}</td>
+                        <td class="text-center">${actions}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function handlePaymentAction(id, act) {
+            const approve = act === 'approve';
+            Swal.fire({
+                title: 'Confirm Action',
+                text: `Payment #${id} ကို ${act.toUpperCase()} လုပ်မည်လား?`,
+                icon: approve ? 'question' : 'warning',
+                showCancelButton: true,
+                confirmButtonColor: approve ? '#38BDF8' : '#ef4444',
+                confirmButtonText: approve ? 'Approve' : 'Reject',
+                cancelButtonText: 'Cancel'
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                fetch(`/admin/${act}_payment/${id}`, { method: 'POST' })
+                    .then(r => r.json())
+                    .then(d => {
+                        Swal.fire({ title: 'Done', text: d.message, icon: 'success', confirmButtonColor: '#38BDF8' });
+                        syncLiveState();
+                    });
+            });
+        }
+
+        function handleCloseShift() {
+            Swal.fire({
+                title: 'Close Daily Shift?',
+                text: 'ယနေ့ ရောင်းရငွေများကို ပိတ်သိမ်းပြီး 0 MMK မှ ပြန်စမည်လား?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Close Shift',
+                cancelButtonText: 'Cancel'
+            }).then(res => {
+                if (!res.isConfirmed) return;
+                fetch('/admin/close_shift', { method: 'POST' })
+                    .then(r => r.json())
+                    .then(d => {
+                        Swal.fire({ title: 'Shift Closed', text: d.message, icon: 'success', confirmButtonColor: '#38BDF8' });
+                        syncLiveState();
+                    });
+            });
+        }
+
+        function handleStockChange(barcode, stock) {
+            const fd = new FormData();
+            fd.append('barcode', barcode);
+            fd.append('stock', stock);
+            fetch('/admin/update_stock', { method: 'POST', body: fd })
+                .then(r => r.json())
+                .then(d => { if (d.status === 'success') syncLiveState(); });
+        }
+
+        function handleDeleteProduct(barcode, name) {
+            Swal.fire({
+                title: 'Database ထဲမှ ဖျက်မည်လား?',
+                text: `"${name}" (${barcode}) ကို database ထဲမှ အပြီးတိုင် ဖျက်ပစ်မည် ဖြစ်သည်။`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Yes, Delete',
+                cancelButtonText: 'Cancel'
+            }).then(res => {
+                if (!res.isConfirmed) return;
+
+                fetch(`/admin/delete_product/${encodeURIComponent(barcode)}`, {
+                    method: 'POST'
+                })
+                .then(r => r.json())
+                .then(d => {
+                    if (d.status === 'success') {
+                        const rowBtn = document.querySelector(`.js-del-product[data-barcode="${barcode}"]`);
+                        if (rowBtn && rowBtn.closest('tr')) rowBtn.closest('tr').remove();
+                        Swal.fire({
+                            title: 'Deleted',
+                            text: d.message,
+                            icon: 'success',
+                            confirmButtonColor: '#38BDF8'
+                        });
+                        syncLiveState();
+                    } else {
+                        Swal.fire({ title: 'Error', text: d.message || 'Delete failed', icon: 'error' });
+                    }
+                })
+                .catch(() => {
+                    Swal.fire({ title: 'Error', text: 'Server request failed.', icon: 'error' });
+                });
+            });
+        }
+
+        (function setupCustomerQr() {
+            const openBtn = document.getElementById('btn-open-qr');
+            const copyBtn = document.getElementById('btn-copy-url');
+            const urlInput = document.getElementById('customer-url-input');
+            const qrBox = document.getElementById('qr-canvas-box');
+            const dlBtn = document.getElementById('btn-download-qr');
+
+            function drawQr(textValue) {
+                qrBox.innerHTML = '';
+                if (!textValue) return;
+                new QRCode(qrBox, {
+                    text: textValue,
+                    width: 210,
+                    height: 210,
+                    colorDark: '#0f172a',
+                    colorLight: '#ffffff',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+                setTimeout(() => {
+                    const img = qrBox.querySelector('img');
+                    const canvas = qrBox.querySelector('canvas');
+                    if (img && img.src) dlBtn.href = img.src;
+                    else if (canvas) dlBtn.href = canvas.toDataURL('image/png');
+                }, 120);
+            }
+
+            if (openBtn) {
+                openBtn.addEventListener('click', () => {
+                    const host = window.location.hostname;
+                    const port = window.location.port ? `:${window.location.port}` : '';
+                    const defaultUrl = `${window.location.protocol}//${host}${port}/`;
+                    urlInput.value = defaultUrl;
+                    drawQr(defaultUrl);
+                    bootstrap.Modal.getOrCreateInstance(document.getElementById('customerQrModal')).show();
+                });
+            }
+
+            if (urlInput) {
+                urlInput.addEventListener('input', () => drawQr(urlInput.value.trim()));
+            }
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(urlInput.value).then(() => {
+                        Swal.fire({ title: 'Copied', text: urlInput.value, icon: 'success', timer: 1200, showConfirmButton: false });
+                    });
+                });
+            }
+        })();
+
+        document.addEventListener('click', e => {
+            const tabBtn = e.target.closest('[data-tab]');
+            if (tabBtn) return switchView(tabBtn.getAttribute('data-tab'));
+            if (e.target.closest('#btn-theme-switch')) {
+                uiMode = uiMode === 'light' ? 'dark' : 'light';
+                applyUiMode();
+                return;
+            }
+            if (e.target.closest('#btn-shift-close')) return handleCloseShift();
+            const slip = e.target.closest('.js-slip-zoom');
+            if (slip) return openSlip(slip.getAttribute('data-img'));
+            if (e.target.closest('#slipLightbox')) return closeSlip();
+            const payBtn = e.target.closest('.js-pay-action');
+            if (payBtn) return handlePaymentAction(payBtn.getAttribute('data-id'), payBtn.getAttribute('data-act'));
+            const delProdBtn = e.target.closest('.js-del-product');
+            if (delProdBtn) return handleDeleteProduct(delProdBtn.getAttribute('data-barcode'), delProdBtn.getAttribute('data-name'));
+        });
+
+        document.addEventListener('change', e => {
+            const stk = e.target.closest('.js-stk-edit');
+            if (stk) handleStockChange(stk.getAttribute('data-barcode'), stk.value);
+        });
+
+        applyUiMode();
+        syncLiveState();
+        setInterval(syncLiveState, 2000);
+    </script>
+</body>
+</html>
