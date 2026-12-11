@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="my">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -275,6 +276,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <header class="topbar">
@@ -297,7 +299,9 @@
                 </button>
                 <button id="tab-btn-payments" class="nav-pill-btn" data-tab="payments">
                     <i class="fas fa-receipt me-1"></i> Slips
-                    <span id="nav-pending-count" class="badge rounded-pill bg-danger ms-1 {% if (pending_count | default(0)) == 0 %}d-none{% endif %}">{{ pending_count | default(0) }}</span>
+                    <span id="nav-pending-count"
+                        class="badge rounded-pill bg-danger ms-1 {% if (pending_count | default(0)) == 0 %}d-none{% endif %}">{{
+                        pending_count | default(0) }}</span>
                 </button>
                 <button id="tab-btn-store" class="nav-pill-btn" data-tab="store">
                     <i class="fas fa-boxes-stacked me-1"></i> Store & Stock
@@ -311,7 +315,8 @@
                 <button type="button" id="btn-open-qr" class="btn-ghost">
                     <i class="fas fa-qrcode me-1"></i> Customer QR
                 </button>
-                <button type="button" id="btn-shift-close" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
+                <button type="button" id="btn-shift-close"
+                    class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold">
                     <i class="fas fa-lock me-1"></i> Close Shift
                 </button>
                 <button type="button" id="btn-theme-switch" class="btn-ghost">
@@ -429,32 +434,38 @@
                                 <td class="fw-bold">#{{ p.id }}</td>
                                 <td class="small dim-text">{{ p.timestamp }}</td>
                                 <td>
-                                    <img src="/static/uploads/{{ p.slip_filename }}" class="slip-thumb js-slip-zoom" data-img="/static/uploads/{{ p.slip_filename }}" alt="Slip">
+                                    <img src="/static/uploads/{{ p.slip_filename }}" class="slip-thumb js-slip-zoom"
+                                        data-img="/static/uploads/{{ p.slip_filename }}" alt="Slip">
                                 </td>
                                 <td class="small font-monospace dim-text">{{ p.client_ip }}</td>
-                                <td class="fw-bold sky-text">{{ "{:,.0f}".format(p.total_amount | default(0)) }} MMK</td>
+                                <td class="fw-bold sky-text">{{ "{:,.0f}".format(p.total_amount | default(0)) }} MMK
+                                </td>
                                 <td>
                                     {% if p.status == 'PENDING' %}
-                                        <span class="badge bg-warning text-dark">PENDING</span>
+                                    <span class="badge bg-warning text-dark">PENDING</span>
                                     {% elif p.status == 'APPROVED' %}
-                                        <span class="badge bg-success">APPROVED</span>
+                                    <span class="badge bg-success">APPROVED</span>
                                     {% elif p.status == 'COMPLETED' %}
-                                        <span class="badge bg-secondary">COMPLETED</span>
+                                    <span class="badge bg-secondary">COMPLETED</span>
                                     {% else %}
-                                        <span class="badge bg-danger">REJECTED</span>
+                                    <span class="badge bg-danger">REJECTED</span>
                                     {% endif %}
                                 </td>
                                 <td class="text-center">
                                     {% if p.status == 'PENDING' %}
-                                        <button class="btn btn-sm btn-sky me-1 js-pay-action" data-id="{{ p.id }}" data-act="approve">Approve</button>
-                                        <button class="btn btn-sm btn-outline-danger js-pay-action" data-id="{{ p.id }}" data-act="reject">Reject</button>
+                                    <button class="btn btn-sm btn-sky me-1 js-pay-action" data-id="{{ p.id }}"
+                                        data-act="approve">Approve</button>
+                                    <button class="btn btn-sm btn-outline-danger js-pay-action" data-id="{{ p.id }}"
+                                        data-act="reject">Reject</button>
                                     {% else %}
-                                        <span class="small dim-text">Processed</span>
+                                    <span class="small dim-text">Processed</span>
                                     {% endif %}
                                 </td>
                             </tr>
                             {% else %}
-                            <tr><td colspan="7" class="text-center py-4 dim-text">No payment slips yet.</td></tr>
+                            <tr>
+                                <td colspan="7" class="text-center py-4 dim-text">No payment slips yet.</td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
@@ -473,31 +484,38 @@
                         <form action="/admin/add_product" method="POST" class="p-3">
                             <div class="mb-2">
                                 <label class="form-label small dim-text">Barcode</label>
-                                <input type="text" name="barcode" class="form-control input-clean" placeholder="2324250000021" required>
+                                <input type="text" name="barcode" class="form-control input-clean"
+                                    placeholder="2324250000021" required>
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small dim-text">Name (English)</label>
-                                <input type="text" name="name" class="form-control input-clean" placeholder="Item Name" required>
+                                <input type="text" name="name" class="form-control input-clean" placeholder="Item Name"
+                                    required>
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small dim-text">Name (Myanmar)</label>
-                                <input type="text" name="mm_name" class="form-control input-clean" placeholder="ပစ္စည်းအမည်" required>
+                                <input type="text" name="mm_name" class="form-control input-clean"
+                                    placeholder="ပစ္စည်းအမည်" required>
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small dim-text">Price (MMK)</label>
-                                <input type="number" step="0.01" name="price" class="form-control input-clean" placeholder="2500" required>
+                                <input type="number" step="0.01" name="price" class="form-control input-clean"
+                                    placeholder="2500" required>
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small dim-text">Location (English)</label>
-                                <input type="text" name="line" class="form-control input-clean" placeholder="Line 2 - Snack Zone" required>
+                                <input type="text" name="line" class="form-control input-clean"
+                                    placeholder="Line 2 - Snack Zone" required>
                             </div>
                             <div class="mb-2">
                                 <label class="form-label small dim-text">Location (Myanmar)</label>
-                                <input type="text" name="mm_line" class="form-control input-clean" placeholder="လိုင်းနံပါတ် - မုန့်တန်း" required>
+                                <input type="text" name="mm_line" class="form-control input-clean"
+                                    placeholder="လိုင်းနံပါတ် - မုန့်တန်း" required>
                             </div>
                             <div class="mb-3">
                                 <label class="form-label small dim-text">Initial Stock</label>
-                                <input type="number" name="stock" class="form-control input-clean" value="20" min="0" required>
+                                <input type="number" name="stock" class="form-control input-clean" value="20" min="0"
+                                    required>
                             </div>
                             <button type="submit" class="btn btn-sky w-100 py-2">Save Product</button>
                         </form>
@@ -529,30 +547,31 @@
                                             <div class="fw-semibold">{{ item.name }}</div>
                                             <div class="small dim-text">{{ item.name_mm }}</div>
                                         </td>
-                                        <td class="fw-bold sky-text">{{ "{:,.0f}".format(item.price | default(0)) }} MMK</td>
+                                        <td class="fw-bold sky-text">{{ "{:,.0f}".format(item.price | default(0)) }} MMK
+                                        </td>
                                         <td>
                                             <div class="small">{{ item.location }}</div>
                                             <div class="small dim-text">{{ item.location_mm }}</div>
                                         </td>
                                         <td>
                                             <input type="number" id="stk-{{ item.barcode }}"
-                                                   class="form-control form-control-sm input-clean js-stk-edit"
-                                                   data-barcode="{{ item.barcode }}"
-                                                   value="{{ item.stock if (item.stock is defined and item.stock is not none) else 10 }}"
-                                                   style="width: 78px;">
+                                                class="form-control form-control-sm input-clean js-stk-edit"
+                                                data-barcode="{{ item.barcode }}"
+                                                value="{{ item.stock if (item.stock is defined and item.stock is not none) else 10 }}"
+                                                style="width: 78px;">
                                         </td>
                                         <td class="text-center">
-                                            <button type="button"
-                                                    class="btn btn-sm btn-outline-danger js-del-product"
-                                                    data-barcode="{{ item.barcode }}"
-                                                    data-name="{{ item.name }}"
-                                                    title="Delete from database">
+                                            <button type="button" class="btn btn-sm btn-outline-danger js-del-product"
+                                                data-barcode="{{ item.barcode }}" data-name="{{ item.name }}"
+                                                title="Delete from database">
                                                 <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </td>
                                     </tr>
                                     {% else %}
-                                    <tr><td colspan="6" class="text-center py-4 dim-text">No products found.</td></tr>
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 dim-text">No products found.</td>
+                                    </tr>
                                     {% endfor %}
                                 </tbody>
                             </table>
@@ -587,7 +606,9 @@
                                 <td class="small font-monospace">{{ log.ip_address }}</td>
                             </tr>
                             {% else %}
-                            <tr><td colspan="4" class="text-center py-4 dim-text">No logs yet.</td></tr>
+                            <tr>
+                                <td colspan="4" class="text-center py-4 dim-text">No logs yet.</td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
@@ -600,7 +621,8 @@
     <!-- CUSTOMER QR MODAL -->
     <div class="modal fade" id="customerQrModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content" style="background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-line); border-radius: 16px;">
+            <div class="modal-content"
+                style="background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-line); border-radius: 16px;">
                 <div class="modal-header" style="border-color: var(--border-line);">
                     <h5 class="modal-title fw-bold">
                         <i class="fas fa-qrcode sky-text me-2"></i>Customer Cart QR Code
@@ -608,18 +630,18 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body text-center py-4">
-                    <p class="small dim-text mb-3">
-                        Phone/Tablet မှ ဖတ်မည်ဆိုပါက <code>127.0.0.1</code> အစား Laptop ရဲ့ LAN IP (ဥပမာ <code>172.16.1.136</code>) ကို URL ထဲ ပြောင်းထည့်ပါ။
-                    </p>
+
                     <div class="d-flex justify-content-center mb-3">
                         <div id="qr-canvas-box" class="p-3 bg-white rounded-3 d-inline-block"></div>
                     </div>
                     <div class="input-group mb-3">
-                        <input type="text" id="customer-url-input" class="form-control input-clean font-monospace small">
+                        <input type="text" id="customer-url-input"
+                            class="form-control input-clean font-monospace small">
                         <button type="button" id="btn-copy-url" class="btn btn-sky">Copy</button>
                     </div>
                     <div class="d-flex justify-content-center gap-2">
-                        <a id="btn-download-qr" download="ShopAndGo-Customer-QR.png" class="btn btn-outline-info btn-sm rounded-pill px-3">
+                        <a id="btn-download-qr" download="ShopAndGo-Customer-QR.png"
+                            class="btn btn-outline-info btn-sm rounded-pill px-3">
                             <i class="fas fa-download me-1"></i> Download QR
                         </a>
                     </div>
@@ -778,7 +800,7 @@
                 else if (p.status === 'COMPLETED') badge = '<span class="badge bg-secondary">COMPLETED</span>';
 
                 let count = 0;
-                try { count = JSON.parse(p.items_summary || '[]').length; } catch (e) {}
+                try { count = JSON.parse(p.items_summary || '[]').length; } catch (e) { }
 
                 const actions = p.status === 'PENDING'
                     ? `<button class="btn btn-sm btn-sky me-1 js-pay-action" data-id="${p.id}" data-act="approve">Approve</button>
@@ -865,25 +887,25 @@
                 fetch(`/admin/delete_product/${encodeURIComponent(barcode)}`, {
                     method: 'POST'
                 })
-                .then(r => r.json())
-                .then(d => {
-                    if (d.status === 'success') {
-                        const rowBtn = document.querySelector(`.js-del-product[data-barcode="${barcode}"]`);
-                        if (rowBtn && rowBtn.closest('tr')) rowBtn.closest('tr').remove();
-                        Swal.fire({
-                            title: 'Deleted',
-                            text: d.message,
-                            icon: 'success',
-                            confirmButtonColor: '#38BDF8'
-                        });
-                        syncLiveState();
-                    } else {
-                        Swal.fire({ title: 'Error', text: d.message || 'Delete failed', icon: 'error' });
-                    }
-                })
-                .catch(() => {
-                    Swal.fire({ title: 'Error', text: 'Server request failed.', icon: 'error' });
-                });
+                    .then(r => r.json())
+                    .then(d => {
+                        if (d.status === 'success') {
+                            const rowBtn = document.querySelector(`.js-del-product[data-barcode="${barcode}"]`);
+                            if (rowBtn && rowBtn.closest('tr')) rowBtn.closest('tr').remove();
+                            Swal.fire({
+                                title: 'Deleted',
+                                text: d.message,
+                                icon: 'success',
+                                confirmButtonColor: '#38BDF8'
+                            });
+                            syncLiveState();
+                        } else {
+                            Swal.fire({ title: 'Error', text: d.message || 'Delete failed', icon: 'error' });
+                        }
+                    })
+                    .catch(() => {
+                        Swal.fire({ title: 'Error', text: 'Server request failed.', icon: 'error' });
+                    });
             });
         }
 
@@ -965,4 +987,5 @@
         setInterval(syncLiveState, 2000);
     </script>
 </body>
+
 </html>
