@@ -872,11 +872,73 @@
         let savedReceiptData = null;
         let isWaitingForScanRemove = false;
         let scanRemoveModalObj = null;
+        let scanAudioCtx = null;
 
         let html5QrCode = null;
         let isCamRunning = false;
         let lastSentCode = "";
         let lastSentTime = 0;
+
+        function playScanSuccessBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+
+                if (!scanAudioCtx) {
+                    scanAudioCtx = new AudioCtx();
+                }
+                if (scanAudioCtx.state === 'suspended') {
+                    scanAudioCtx.resume();
+                }
+
+                const now = scanAudioCtx.currentTime;
+
+                const osc1 = scanAudioCtx.createOscillator();
+                const gain1 = scanAudioCtx.createGain();
+                osc1.type = 'square';
+                osc1.frequency.setValueAtTime(2400, now);
+                gain1.gain.setValueAtTime(0.45, now);
+                gain1.gain.setValueAtTime(0.45, now + 0.085);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+                osc1.connect(gain1);
+                gain1.connect(scanAudioCtx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.1);
+
+                const osc2 = scanAudioCtx.createOscillator();
+                const gain2 = scanAudioCtx.createGain();
+                osc2.type = 'square';
+                osc2.frequency.setValueAtTime(2700, now + 0.12);
+                gain2.gain.setValueAtTime(0.45, now + 0.12);
+                gain2.gain.setValueAtTime(0.45, now + 0.215);
+                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.225);
+                osc2.connect(gain2);
+                gain2.connect(scanAudioCtx.destination);
+                osc2.start(now + 0.12);
+                osc2.stop(now + 0.23);
+            } catch (err) {
+                console.warn("Buzzer audio error:", err);
+            }
+        }
+
+        function getScanRemoveModalInstance() {
+            const modalEl = document.getElementById('scanToRemoveModal');
+            if (!modalEl || typeof bootstrap === 'undefined') return null;
+            if (!scanRemoveModalObj) {
+                scanRemoveModalObj = bootstrap.Modal.getOrCreateInstance(modalEl);
+            }
+            return scanRemoveModalObj;
+        }
+
+        function hideScanRemoveModal() {
+            isWaitingForScanRemove = false;
+            const camBox = document.getElementById('cameraBox');
+            if (camBox) camBox.classList.remove('pulse-border');
+            const modalInstance = getScanRemoveModalInstance();
+            if (modalInstance) {
+                modalInstance.hide();
+            }
+        }
 
         function updateLanguageUI() {
             localStorage.setItem('trolley_lang', currentLang);
@@ -939,11 +1001,13 @@
                         }
                         renderCart(data.cart);
                     }
-                    fetchCartData();
                     if (statusEl && data.result) {
                         if (data.result.status === 'added') {
+                            playScanSuccessBeep();
                             statusEl.innerText = `ထည့်ပြီးပါပြီ: ${data.result.product_name} (${code})`;
                         } else if (data.result.status === 'removed') {
+                            playScanSuccessBeep();
+                            hideScanRemoveModal();
                             statusEl.innerText = `လျော့ပြီးပါပြီ: ${data.result.product_name} (${code})`;
                         } else if (data.result.status === 'not_found') {
                             statusEl.innerText = `Barcode မရှိသေးပါ: ${code}`;
@@ -951,6 +1015,7 @@
                             statusEl.innerText = `လက်ကျန် ကုန်နေပါသည်: ${code}`;
                         }
                     }
+                    fetchCartData();
                 })
                 .catch(err => console.error('Barcode send error:', err));
         }
@@ -1055,24 +1120,20 @@
                 startBrowserScanner();
             }
 
-            const modalEl = document.getElementById('scanToRemoveModal');
-            scanRemoveModalObj = new bootstrap.Modal(modalEl);
-            scanRemoveModalObj.show();
+            const modalInstance = getScanRemoveModalInstance();
+            if (modalInstance) {
+                modalInstance.show();
+            }
         }
 
         function cancelScanToRemove() {
-            isWaitingForScanRemove = false;
-            document.getElementById('cameraBox').classList.remove('pulse-border');
+            hideScanRemoveModal();
 
             fetch('/set_scan_mode', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ mode: 'add', target: '' })
             }).catch(err => console.error("Error resetting scan mode:", err));
-
-            if (scanRemoveModalObj) {
-                scanRemoveModalObj.hide();
-            }
         }
 
         function fetchCartData() {
@@ -1080,9 +1141,7 @@
                 .then(res => res.json())
                 .then(data => {
                     if (isWaitingForScanRemove && lastCartData && JSON.stringify(lastCartData.items) !== JSON.stringify(data.items)) {
-                        isWaitingForScanRemove = false;
-                        document.getElementById('cameraBox').classList.remove('pulse-border');
-                        if (scanRemoveModalObj) scanRemoveModalObj.hide();
+                        hideScanRemoveModal();
                     }
 
                     if (data && data.items && data.items.length > 0) {

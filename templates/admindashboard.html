@@ -28,20 +28,20 @@
             --shadow-soft: 0 6px 24px rgba(51, 65, 85, 0.06);
         }
 
-        /* ==================== DARK MODE (Monochromatic Minimalism) ==================== */
+        /* ==================== DARK MODE (Deep Charcoal + Soft White & Sky Accents) ==================== */
         body.dark-mode {
             --bg-app: #121212;
-            --bg-panel: #444444;
-            --bg-soft: #2c2c2c;
-            --border-line: #888888;
-            --text-main: #E0E0E0;
-            --text-sub: #B0B0B0;
-            --text-dim: #888888;
+            --bg-panel: #1e2228;
+            --bg-soft: #272c35;
+            --border-line: #374151;
+            --text-main: #E5E7EB;
+            --text-sub: #CBD5E1;
+            --text-dim: #94A3B8;
             --sky: #38BDF8;
             --sky-dark: #7dd3fc;
-            --sky-tint: rgba(56, 189, 248, 0.18);
-            --input-bg: #242424;
-            --row-hover: #363636;
+            --sky-tint: rgba(56, 189, 248, 0.16);
+            --input-bg: #171a1f;
+            --row-hover: #2a303a;
             --shadow-soft: 0 8px 28px rgba(0, 0, 0, 0.45);
         }
 
@@ -153,6 +153,7 @@
             justify-content: space-between;
             align-items: center;
             font-weight: 700;
+            color: var(--text-main);
         }
 
         .kpi-strip {
@@ -209,40 +210,50 @@
         }
 
         .table-clean {
+            --bs-table-bg: var(--bg-panel);
+            --bs-table-striped-bg: var(--bg-soft);
+            --bs-table-hover-bg: var(--row-hover);
+            --bs-table-border-color: var(--border-line);
             color: var(--text-main);
             margin-bottom: 0;
         }
 
         .table-clean th {
-            background-color: var(--bg-soft);
-            color: var(--text-sub);
-            border-bottom: 1px solid var(--border-line);
+            background-color: var(--bg-soft) !important;
+            color: var(--text-sub) !important;
+            border-bottom: 1px solid var(--border-line) !important;
             font-size: 0.78rem;
             padding: 11px 14px;
         }
 
         .table-clean td {
-            border-bottom: 1px solid var(--border-line);
-            color: var(--text-main);
+            background-color: var(--bg-panel) !important;
+            border-bottom: 1px solid var(--border-line) !important;
+            color: var(--text-main) !important;
             padding: 11px 14px;
             vertical-align: middle;
         }
 
-        .table-clean tbody tr:hover {
-            background-color: var(--row-hover);
+        .table-clean tbody tr:hover td {
+            background-color: var(--row-hover) !important;
         }
 
         .input-clean {
-            background-color: var(--input-bg);
-            color: var(--text-main);
-            border: 1px solid var(--border-line);
+            background-color: var(--input-bg) !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--border-line) !important;
+        }
+
+        .input-clean::placeholder {
+            color: var(--text-dim) !important;
+            opacity: 0.75;
         }
 
         .input-clean:focus {
-            background-color: var(--input-bg);
-            color: var(--text-main);
-            border-color: var(--sky);
-            box-shadow: 0 0 0 3px var(--sky-tint);
+            background-color: var(--input-bg) !important;
+            color: var(--text-main) !important;
+            border-color: var(--sky) !important;
+            box-shadow: 0 0 0 3px var(--sky-tint) !important;
         }
 
         .slip-thumb {
@@ -293,11 +304,7 @@
             </div>
 
             <nav class="nav-pills-custom">
-                <button id="tab-btn-overview" class="nav-pill-btn active" data-tab="overview">
-                    <i class="fas fa-wave-square me-1"></i> Live Scan & Cart
-                    <span id="nav-cart-count" class="badge rounded-pill bg-dark text-white ms-1">0</span>
-                </button>
-                <button id="tab-btn-payments" class="nav-pill-btn" data-tab="payments">
+                <button id="tab-btn-payments" class="nav-pill-btn active" data-tab="payments">
                     <i class="fas fa-receipt me-1"></i> Slips
                     <span id="nav-pending-count"
                         class="badge rounded-pill bg-danger ms-1 {% if (pending_count | default(0)) == 0 %}d-none{% endif %}">{{
@@ -355,61 +362,8 @@
             </div>
         </section>
 
-        <!-- VIEW 1: LIVE SCANNER & TROLLEY CART -->
-        <section id="view-overview" style="display: block;">
-            <div class="row g-4">
-                <div class="col-lg-8">
-                    <div class="panel-box">
-                        <div class="panel-head">
-                            <span><i class="fas fa-barcode sky-text me-2"></i>Live Barcode Scanned Items</span>
-                            <span id="scan-mode-pill" class="live-badge">MODE: ADD</span>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="table table-clean">
-                                <thead>
-                                    <tr>
-                                        <th>Barcode</th>
-                                        <th>Product (EN / MM)</th>
-                                        <th>Unit Price</th>
-                                        <th>Qty</th>
-                                        <th>Subtotal</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="live-scan-body">
-                                    <tr>
-                                        <td colspan="5" class="text-center py-4 dim-text">
-                                            Waiting for barcode scan from camera...
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4">
-                    <div class="panel-box">
-                        <div class="panel-head">
-                            <span><i class="fas fa-bolt sky-text me-2"></i>Recent Scan Events</span>
-                        </div>
-                        <div class="p-3" id="recent-events-box" style="max-height: 390px; overflow-y: auto;">
-                            {% for log in (logs | default([]))[:10] %}
-                            <div class="py-2 border-bottom" style="border-color: var(--border-line) !important;">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="badge bg-secondary">{{ log.event_type }}</span>
-                                    <small class="dim-text">{{ log.timestamp }}</small>
-                                </div>
-                                <div class="small mt-1">{{ log.details }}</div>
-                            </div>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIEW 2: PAYMENT SLIPS -->
-        <section id="view-payments" style="display: none;">
+        <!-- VIEW 1: PAYMENT SLIPS -->
+        <section id="view-payments" style="display: block;">
             <div class="panel-box">
                 <div class="panel-head">
                     <span><i class="fas fa-receipt sky-text me-2"></i>Customer Payment Slips</span>
@@ -473,7 +427,7 @@
             </div>
         </section>
 
-        <!-- VIEW 3: STORE & STOCK -->
+        <!-- VIEW 2: STORE & STOCK -->
         <section id="view-store" style="display: none;">
             <div class="row g-4">
                 <div class="col-lg-4">
@@ -581,7 +535,7 @@
             </div>
         </section>
 
-        <!-- VIEW 4: AUDIT LOGS -->
+        <!-- VIEW 3: AUDIT LOGS -->
         <section id="view-logs" style="display: none;">
             <div class="panel-box">
                 <div class="panel-head">
@@ -668,10 +622,12 @@
         }
 
         function switchView(viewName) {
-            const views = ['overview', 'payments', 'store', 'logs'];
+            const views = ['payments', 'store', 'logs'];
             views.forEach(v => {
-                document.getElementById(`view-${v}`).style.display = (v === viewName) ? 'block' : 'none';
-                document.getElementById(`tab-btn-${v}`).classList.toggle('active', v === viewName);
+                const viewEl = document.getElementById(`view-${v}`);
+                const tabEl = document.getElementById(`tab-btn-${v}`);
+                if (viewEl) viewEl.style.display = (v === viewName) ? 'block' : 'none';
+                if (tabEl) tabEl.classList.toggle('active', v === viewName);
             });
         }
 
@@ -702,15 +658,12 @@
                     document.getElementById('kpi-cart-total').innerText = Number(data.live_cart_total || 0).toLocaleString() + ' MMK';
                     document.getElementById('kpi-cart-items').innerText = `${cart.length} items in cart`;
 
-                    document.getElementById('nav-cart-count').innerText = cart.length;
                     const pBadge = document.getElementById('nav-pending-count');
-                    pBadge.innerText = pending;
-                    pBadge.classList.toggle('d-none', pending === 0);
+                    if (pBadge) {
+                        pBadge.innerText = pending;
+                        pBadge.classList.toggle('d-none', pending === 0);
+                    }
 
-                    const modeName = (data.scan_mode && data.scan_mode.mode) ? data.scan_mode.mode.toUpperCase() : 'ADD';
-                    document.getElementById('scan-mode-pill').innerText = `MODE: ${modeName}`;
-
-                    renderScannedRows(cart);
                     renderLogsView(data.logs || []);
                     renderSlipsView(data.payments || []);
 
@@ -724,57 +677,14 @@
                 .catch(err => console.error('Sync failed:', err));
         }
 
-        function renderScannedRows(items) {
-            const tbody = document.getElementById('live-scan-body');
-            if (!items.length) {
-                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 dim-text">No items currently in trolley cart.</td></tr>`;
+        function renderLogsView(logs) {
+            const rows = document.getElementById('audit-rows');
+            if (!rows) return;
+
+            if (!logs.length) {
+                rows.innerHTML = `<tr><td colspan="4" class="text-center py-4 dim-text">No logs yet.</td></tr>`;
                 return;
             }
-
-            const map = {};
-            items.forEach(it => {
-                const k = it.barcode || it.name;
-                if (!map[k]) {
-                    map[k] = {
-                        barcode: it.barcode || 'MANUAL',
-                        name: it.name,
-                        name_mm: it.name_mm || it.name,
-                        price: Number(it.price || 0),
-                        qty: 0,
-                        total: 0
-                    };
-                }
-                map[k].qty += 1;
-                map[k].total += Number(it.price || 0);
-            });
-
-            tbody.innerHTML = Object.values(map).map(r => `
-                <tr>
-                    <td class="small font-monospace fw-bold">${r.barcode}</td>
-                    <td>
-                        <div class="fw-semibold">${r.name}</div>
-                        <div class="small dim-text">${r.name_mm}</div>
-                    </td>
-                    <td>${r.price.toLocaleString()} MMK</td>
-                    <td><span class="badge bg-info text-dark">x${r.qty}</span></td>
-                    <td class="fw-bold sky-text">${r.total.toLocaleString()} MMK</td>
-                </tr>
-            `).join('');
-        }
-
-        function renderLogsView(logs) {
-            const box = document.getElementById('recent-events-box');
-            const rows = document.getElementById('audit-rows');
-
-            box.innerHTML = logs.slice(0, 10).map(l => `
-                <div class="py-2 border-bottom" style="border-color: var(--border-line) !important;">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="badge bg-secondary">${l.event_type}</span>
-                        <small class="dim-text">${l.timestamp}</small>
-                    </div>
-                    <div class="small mt-1">${l.details}</div>
-                </div>
-            `).join('') || '<div class="small dim-text">No recent events.</div>';
 
             rows.innerHTML = logs.map(l => `
                 <tr>
@@ -788,6 +698,8 @@
 
         function renderSlipsView(payments) {
             const tbody = document.getElementById('slips-table-body');
+            if (!tbody) return;
+
             if (!payments.length) {
                 tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 dim-text">No payment slips yet.</td></tr>`;
                 return;
